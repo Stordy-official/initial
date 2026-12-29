@@ -7,14 +7,14 @@
 <meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
 <title>STORDY 스톨디 · 이니셜 미리보기</title>
-<meta name="description" content="STORDY(스톨디) 가디건 소매에 새길 이니셜을 컬러와 폰트별로 바로 확인해 보세요. 마음에 든 옵션은 복사해서 스마트스토어 주문에 그대로 사용할 수 있어요.">
+<meta name="description" content="STORDY(스톨디) 가디건 소매에 새길 이니셜을 컬러와 폰트별로 바로 확인해 보세요. 마음에 드는 이니셜은 복사해서 스마트스토어 주문의 ‘이니셜 문구’ 칸에 그대로 붙여넣을 수 있어요.">
 <!-- 공유 미리보기(OG) — GitHub Pages 라이브 주소의 절대 URL -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stordy-official.github.io/initial/" />
 <meta property="og:site_name" content="STORDY">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="STORDY 스톨디 · 이니셜 미리보기">
-<meta property="og:description" content="가디건 컬러와 이니셜 폰트를 고르면 소매에 놓인 인타샤 이니셜을 바로 확인할 수 있어요. 마음에 드는 옵션은 복사해 스마트스토어 주문에 그대로 사용하세요.">
+<meta property="og:description" content="가디건 컬러와 이니셜 폰트를 고르면 소매에 놓인 인타샤 이니셜을 바로 확인할 수 있어요. 마음에 드는 이니셜은 복사해 스마트스토어 주문의 ‘이니셜 문구’ 칸에 붙여넣으세요.">
 <meta property="og:image" content="https://stordy-official.github.io/initial/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -555,16 +555,6 @@ h1 {
 }
 .btn:active { transform: scale(.985); }
 .btn svg { flex: 0 0 auto; width: 18px; height: 18px; }
-.btn-copy {
-  border: 1.5px solid var(--ink);
-  background: rgba(255, 255, 255, .48);
-  color: var(--ink);
-}
-.btn-copy:hover { background: rgba(255, 255, 255, .72); }
-.btn-copy.is-copied {
-  border-color: var(--brass);
-  color: var(--brass);
-}
 /* 스마트스토어 ‘이니셜 문구’ 칸에 그대로 붙여넣을 이니셜 복사 버튼 */
 .btn-copy-initials {
   display: flex;
@@ -829,10 +819,6 @@ h1 {
           </span>
           <strong class="copy-initials-value" id="copyInitialsValue">Kim.d.y</strong>
         </button>
-        <button type="button" class="btn btn-copy" id="copyBtn" aria-describedby="actionsNote">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-          <span>전체 옵션 복사하기</span>
-        </button>
         <a class="btn btn-order" id="orderCta" href="https://smartstore.naver.com/stordy/products/13973543263" target="_blank" rel="noopener noreferrer">
           <span>스톨디 스마트스토어에서 주문하기</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
@@ -1002,7 +988,6 @@ h1 {
   var fontHint = document.getElementById("fontHint");
   var hangtagColor = document.getElementById("hangtagColor");
   var orderSummary = document.getElementById("orderSummary");
-  var copyBtn = document.getElementById("copyBtn");
   var copyInitialsBtn = document.getElementById("copyInitialsBtn");
   var copyInitialsValue = document.getElementById("copyInitialsValue");
   var orderCta = document.getElementById("orderCta");
@@ -1562,21 +1547,6 @@ h1 {
       toast.classList.remove("is-visible");
       toastTimer = 0;
     }, 2800);
-  }
-
-  if (copyBtn) {
-    copyBtn.addEventListener("click", function () {
-      var line = orderLine();
-      copyText(line, function (ok) {
-        if (ok) {
-          showToast("전체 옵션 복사 완료! 스마트스토어 주문 시 참고해 주세요");
-          copyBtn.classList.add("is-copied");
-          setTimeout(function () { copyBtn.classList.remove("is-copied"); }, 1600);
-        } else {
-          showToast("복사가 어려워요. 위 ‘내 옵션’을 길게 눌러 복사해 주세요");
-        }
-      });
-    });
   }
 
   /* ── 동작 ── */
