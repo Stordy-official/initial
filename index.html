@@ -81,6 +81,7 @@
 }
 
 :root {
+  --nav-h: 46px;
   --wood: #1C1510;
   --wood-deep: #120C08;
   --paper: #F3ECE0;
@@ -106,7 +107,9 @@
   }
 }
 * { box-sizing: border-box; }
-html, body { height: 100%; margin: 0; }
+html, body { margin: 0; }
+html { min-height: 100%; scroll-behavior: smooth; }
+body { min-height: 100%; }
 body {
   background: var(--wood);
   color: var(--ink);
@@ -123,11 +126,11 @@ button:focus-visible, input:focus-visible {
   outline-offset: 2px;
 }
 .atelier {
-  height: 100vh;
-  height: 100dvh;
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100dvh - var(--nav-h));
+  scroll-margin-top: var(--nav-h);
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   background: var(--wood);
 }
 
@@ -215,15 +218,10 @@ button:focus-visible, input:focus-visible {
 .sheet {
   position: relative;
   z-index: 2;
-  flex: 1 1 auto;
-  min-height: 0;
+  flex: 1 0 auto;
   margin-top: -22px;
   border-radius: 26px 26px 0 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(36, 30, 24, .28) transparent;
+  overflow: visible;
   background-color: var(--paper);
   background-image:
     radial-gradient(rgba(70, 48, 24, .05) .6px, transparent .7px),
@@ -236,7 +234,7 @@ button:focus-visible, input:focus-visible {
 .sheet-inner {
   max-width: 540px;
   margin: 0 auto;
-  padding: 22px 20px calc(32px + env(safe-area-inset-bottom));
+  padding: 22px 20px calc(56px + env(safe-area-inset-bottom));
 }
 .sheet-inner::before {
   content: "";
@@ -738,21 +736,26 @@ h1 {
   .atelier {
     display: grid;
     grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
-    height: 100vh;
-    height: 100dvh;
+    align-items: start;
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100dvh - var(--nav-h));
   }
-  .stage { height: 100vh; height: 100dvh; }
+  .stage {
+    position: sticky;
+    top: var(--nav-h);
+    align-self: start;
+    height: calc(100vh - var(--nav-h));
+    height: calc(100dvh - var(--nav-h));
+  }
   .sheet {
     margin-top: 0;
     margin-left: -30px;
     border-radius: 30px 0 0 30px;
-    height: 100vh;
-    height: 100dvh;
     box-shadow: -14px 0 36px rgba(0, 0, 0, .48), inset 1px 0 0 rgba(255, 255, 255, .5);
   }
   .sheet-inner {
     max-width: 580px;
-    padding: 38px 34px calc(40px + env(safe-area-inset-bottom));
+    padding: 38px 34px calc(64px + env(safe-area-inset-bottom));
   }
   .sheet-inner::before { margin-bottom: 24px; }
   h1 { font-size: 30px; }
@@ -780,11 +783,438 @@ h1 {
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ═════════════ 스톨디 미니 브랜드관(쇼룸) ═════════════ */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ── 상단 섹션 이동 칩 (sticky) ── */
+.hall-nav {
+  position: sticky; top: 0; z-index: 60;
+  height: var(--nav-h);
+  background: rgba(246, 242, 235, .94);
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+  backdrop-filter: blur(12px) saturate(1.1);
+  border-bottom: 1px solid rgba(29, 27, 24, .10);
+}
+.hall-nav-inner {
+  max-width: 980px; height: 100%; margin: 0 auto; padding: 0 12px;
+  display: flex; align-items: center; gap: 6px;
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.hall-nav-inner::-webkit-scrollbar { display: none; }
+.hall-chip {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 32px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid rgba(29, 27, 24, .16);
+  background: rgba(255, 255, 255, .55);
+  color: #241E18; font-size: 12px; font-weight: 600; letter-spacing: .01em; line-height: 1;
+  text-decoration: none; white-space: nowrap;
+  transition: background .16s ease, color .16s ease, border-color .16s ease;
+}
+.hall-chip:hover { background: #fff; }
+.hall-chip.is-active { background: #1d1b18; border-color: #1d1b18; color: #f6f2eb; }
+
+/* ── 브랜드관 공통 ── */
+.hall {
+  --h-bg: #f6f2eb;
+  --h-bg2: #fbf8f2;
+  --h-ink: #1d1b18;
+  --h-soft: #5c5348;
+  --h-brass: #9A7236;
+  --h-line: rgba(29, 27, 24, .14);
+  position: relative;
+  margin-top: -26px;
+  padding: 0 0 calc(122px + env(safe-area-inset-bottom));
+  border-radius: 26px 26px 0 0;
+  background: linear-gradient(180deg, var(--h-bg) 0%, var(--h-bg2) 20%, var(--h-bg2) 64%, var(--h-bg) 100%);
+  color: var(--h-ink);
+  box-shadow: 0 -14px 36px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+.hall::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background-image:
+    radial-gradient(rgba(70, 48, 24, .05) .6px, transparent .7px),
+    radial-gradient(rgba(70, 48, 24, .04) .5px, transparent .6px);
+  background-size: 6px 6px, 11px 11px;
+  background-position: 0 0, 4px 5px;
+}
+.hall-inner { position: relative; max-width: 720px; margin: 0 auto; padding: 0 20px; }
+.hall-sec { padding: 46px 0 6px; scroll-margin-top: var(--nav-h); }
+.hall-sec + .hall-sec { border-top: 1px solid var(--h-line); margin-top: 40px; }
+
+.hall-intro { padding: 40px 0 4px; text-align: center; }
+.hall-intro-eyebrow {
+  display: inline-block; font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 10.5px; letter-spacing: .30em; color: var(--h-brass);
+}
+.hall-intro h2 {
+  margin: 12px 0 10px; font-family: "Hahmlet", serif; font-weight: 600;
+  font-size: 26px; line-height: 1.32; letter-spacing: -.01em; color: var(--h-ink);
+}
+.hall-intro p {
+  margin: 0 auto; max-width: 36ch; font-size: 13px; line-height: 1.7; color: var(--h-soft);
+}
+
+.sec-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 11px; letter-spacing: .24em; color: var(--h-brass);
+}
+.sec-eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--h-brass); opacity: .7; }
+.sec-head h2 {
+  margin: 12px 0 10px; font-family: "Hahmlet", serif; font-weight: 600;
+  font-size: 24px; line-height: 1.34; letter-spacing: -.01em; color: var(--h-ink);
+}
+.sec-lede {
+  margin: 0 0 22px; max-width: 46ch; font-size: 13.5px; line-height: 1.7; color: var(--h-soft);
+}
+
+/* ── 1) 3컬러 화보 ── */
+.color-tabs { display: flex; gap: 7px; margin: 0 0 14px; }
+.color-tab {
+  flex: 1 1 0; min-width: 0;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 42px; padding: 8px 4px;
+  border: 1px solid var(--h-line); border-radius: 999px;
+  background: rgba(255, 255, 255, .55);
+  color: var(--h-soft); font-size: 12.5px; font-weight: 600; line-height: 1.2; white-space: nowrap;
+  cursor: pointer;
+  transition: background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.color-tab[aria-selected="true"] {
+  background: var(--h-ink); border-color: var(--h-ink); color: #fbf8f2;
+  box-shadow: 0 5px 14px rgba(29, 27, 24, .22);
+}
+.tab-dot {
+  flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14), 0 1px 2px rgba(0, 0, 0, .12);
+}
+.tab-dot--melange { background: radial-gradient(circle at 35% 30%, #dcd6ce, #97918a); }
+.tab-dot--navy { background: radial-gradient(circle at 35% 30%, #3d465e, #1b2132); }
+.tab-dot--yellow { background: radial-gradient(circle at 35% 30%, #f2d96c, #d2ae31); }
+
+.look-panel[hidden] { display: none; }
+.look-panel { display: block; }
+.look-main {
+  position: relative; margin: 0; border-radius: 18px; overflow: hidden;
+  background: #e8e1d5; box-shadow: 0 10px 26px rgba(40, 28, 14, .14);
+}
+.look-main img {
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover;
+}
+.look-main figcaption {
+  position: absolute; left: 12px; right: 12px; bottom: 12px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+  padding: 9px 12px 10px; border-radius: 12px;
+  background: rgba(251, 248, 242, .90);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  color: var(--h-ink); font-size: 12px; line-height: 1.4;
+  box-shadow: 0 4px 14px rgba(29, 27, 24, .12);
+}
+.look-main .cap-name {
+  display: block; margin-bottom: 2px;
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 10.5px; letter-spacing: .18em; color: var(--h-brass);
+}
+.look-main .cap-sub { display: block; font-weight: 600; font-size: 12.5px; }
+.look-main .cap-thread { flex: 0 0 auto; text-align: right; font-size: 11px; line-height: 1.45; color: var(--h-soft); }
+.look-main .cap-thread b { font-weight: 600; color: var(--h-ink); }
+
+.look-strip {
+  display: flex; gap: 10px;
+  margin: 12px -20px 0; padding: 0 20px 4px;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.look-strip::-webkit-scrollbar { display: none; }
+.look-shot { flex: 0 0 58%; margin: 0; scroll-snap-align: start; }
+.look-shot img {
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover;
+  border-radius: 14px; background: #e8e1d5; box-shadow: 0 4px 12px rgba(40, 28, 14, .10);
+}
+.look-shot figcaption { margin-top: 6px; font-size: 11.5px; color: var(--h-soft); line-height: 1.4; }
+
+.detail-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  margin: 26px 0 10px;
+}
+.detail-head h3 { margin: 0; font-family: "Hahmlet", serif; font-weight: 600; font-size: 16px; color: var(--h-ink); }
+.detail-head span {
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 10.5px; letter-spacing: .18em; color: var(--h-brass);
+}
+.detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+.detail-card { margin: 0; }
+.detail-card img {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+  object-position: 50% 40%; border-radius: 14px; background: #e8e1d5;
+  box-shadow: 0 4px 12px rgba(40, 28, 14, .10);
+}
+.detail-card img.is-top { object-position: 50% 26%; }
+.detail-card h4 {
+  margin: 8px 0 3px; font-family: "Hahmlet", serif; font-weight: 600;
+  font-size: 13.5px; line-height: 1.35; color: var(--h-ink);
+}
+.detail-card p { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--h-soft); }
+
+/* ── 2) 독산동 공장 & 소재 스토리 ── */
+.fact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 0 0 24px; }
+.fact {
+  padding: 13px 13px 12px; border: 1px solid var(--h-line); border-radius: 14px;
+  background: rgba(255, 255, 255, .5);
+}
+.fact strong {
+  display: block; font-family: "Bodoni Moda", "Hahmlet", serif; font-weight: 600;
+  font-size: 24px; line-height: 1.1; letter-spacing: .01em; color: var(--h-ink);
+}
+.fact strong em {
+  font-style: normal; margin-left: 2px;
+  font-family: "Hahmlet", serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0;
+  color: var(--h-brass);
+}
+.fact span { display: block; margin-top: 6px; font-size: 11.5px; line-height: 1.5; color: var(--h-soft); }
+
+.story-photo { margin: 0; }
+.story-photo + .story-photo, .story-photo + .story-copy, .story-copy + .story-photo, .story-duo { margin-top: 14px; }
+.story-photo img {
+  display: block; width: 100%; height: auto; border-radius: 18px;
+  background: #dcd5c8; box-shadow: 0 10px 26px rgba(40, 28, 14, .14);
+}
+.story-photo figcaption, .story-duo figcaption {
+  margin-top: 7px; font-size: 11.5px; line-height: 1.5; color: var(--h-soft);
+}
+.story-copy { margin: 20px 0 0; }
+.story-copy p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.78; color: #322c25; }
+.story-copy p:last-child { margin-bottom: 0; }
+.story-copy strong { font-weight: 700; color: var(--h-ink); }
+
+.story-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 4px; }
+.story-duo figure { margin: 0; }
+.story-duo img {
+  display: block; width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+  border-radius: 14px; background: #dcd5c8; box-shadow: 0 4px 12px rgba(40, 28, 14, .10);
+}
+.story-duo img.is-yarn { object-position: 50% 58%; }
+.story-duo img.is-winding { object-position: 40% 50%; }
+
+.story-quote {
+  margin: 24px 0; padding: 22px 4px 20px;
+  border-top: 1px solid var(--h-line); border-bottom: 1px solid var(--h-line);
+  text-align: center;
+}
+.story-quote blockquote {
+  margin: 0; font-family: "Hahmlet", serif; font-weight: 600;
+  font-size: 20px; line-height: 1.45; letter-spacing: -.01em; color: var(--h-ink);
+}
+.story-quote cite {
+  display: block; margin-top: 8px; font-style: normal;
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 10.5px; letter-spacing: .22em; color: var(--h-brass);
+}
+
+.sub-title {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  margin: 0 0 10px; font-family: "Hahmlet", serif; font-weight: 600; font-size: 16px; color: var(--h-ink);
+}
+.sub-title span {
+  flex: 0 0 auto; font-family: "Bodoni Moda", "Hahmlet", serif; font-weight: 500;
+  font-size: 10.5px; letter-spacing: .16em; color: var(--h-brass);
+}
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: step; }
+.steps li {
+  position: relative; padding: 12px 14px 12px 50px;
+  border: 1px solid var(--h-line); border-radius: 14px; background: rgba(255, 255, 255, .45);
+}
+.steps li::before {
+  counter-increment: step; content: "0" counter(step);
+  position: absolute; left: 14px; top: 12px;
+  font-family: "Bodoni Moda", "Hahmlet", serif; font-size: 15px; letter-spacing: .06em; color: var(--h-brass);
+}
+.steps strong { display: block; margin-bottom: 2px; font-family: "Hahmlet", serif; font-weight: 600; font-size: 14px; color: var(--h-ink); }
+.steps span { font-size: 12px; line-height: 1.55; color: var(--h-soft); }
+
+/* ── 3) 가격 · 사이즈 · 세탁 ── */
+.price-card {
+  display: flex; flex-direction: column; gap: 12px;
+  margin: 0 0 26px; padding: 17px 15px 14px;
+  border: 1px solid rgba(154, 114, 54, .34); border-radius: 18px;
+  background: linear-gradient(180deg, #fffdf8 0%, #f7f0e2 100%);
+  box-shadow: 0 8px 22px rgba(50, 32, 14, .08), inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+.price-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 10px; }
+.price-now {
+  font-family: "Hahmlet", serif; font-weight: 700; font-size: 34px; line-height: 1;
+  letter-spacing: -.01em; color: var(--h-ink);
+}
+.price-now small { margin-left: 3px; font-size: 17px; font-weight: 600; }
+.price-was {
+  font-size: 12.5px; color: var(--h-soft);
+  text-decoration: line-through; text-decoration-color: rgba(92, 83, 72, .6);
+}
+.price-save {
+  display: inline-block; padding: 3px 8px; border-radius: 999px;
+  background: rgba(154, 114, 54, .15); color: #7e5a22; font-size: 11.5px; font-weight: 700;
+}
+.price-perks {
+  list-style: none; margin: 0; padding: 11px 0 0;
+  border-top: 1px dashed rgba(154, 114, 54, .36);
+  display: flex; flex-direction: column; gap: 5px;
+  font-size: 12.5px; line-height: 1.5; color: #3e342a;
+}
+.price-perks li { display: flex; gap: 8px; }
+.price-perks li::before {
+  content: ""; flex: 0 0 auto; width: 5px; height: 5px; margin-top: 7px;
+  border-radius: 50%; background: var(--h-brass);
+}
+
+.size-scroll {
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--h-line); border-radius: 14px;
+  background: rgba(255, 255, 255, .5);
+}
+.size-table {
+  width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums;
+  font-size: 12.5px; color: var(--h-ink); text-align: center;
+}
+.size-table th, .size-table td { padding: 10px 4px; border-bottom: 1px solid var(--h-line); white-space: nowrap; }
+.size-table tbody tr:last-child th, .size-table tbody tr:last-child td { border-bottom: 0; }
+.size-table thead th {
+  font-size: 11px; font-weight: 600; color: var(--h-soft);
+  background: rgba(29, 27, 24, .045); letter-spacing: -.01em;
+}
+.size-table tbody th {
+  font-family: "Hahmlet", serif; font-weight: 600; font-size: 13px; color: var(--h-ink);
+  background: rgba(29, 27, 24, .03);
+}
+.size-table tr.is-model th, .size-table tr.is-model td { background: rgba(154, 114, 54, .10); }
+.size-note { margin: 9px 2px 0; font-size: 11.5px; line-height: 1.6; color: var(--h-soft); }
+
+.care-grid { display: grid; gap: 10px; margin-top: 24px; }
+.care-card {
+  padding: 15px 14px 13px; border: 1px solid var(--h-line); border-radius: 16px;
+  background: rgba(255, 255, 255, .45);
+}
+.care-card h3 { margin: 0 0 8px; font-family: "Hahmlet", serif; font-weight: 600; font-size: 15px; color: var(--h-ink); }
+.material-ratio {
+  margin: 0 0 6px; font-family: "Bodoni Moda", "Hahmlet", serif; font-weight: 600;
+  font-size: 17px; letter-spacing: .04em; color: var(--h-ink);
+}
+.care-card p { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--h-soft); }
+.care-list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 7px;
+  font-size: 12.5px; line-height: 1.6; color: #3e342a;
+}
+.care-list li { position: relative; padding-left: 14px; }
+.care-list li::before {
+  content: ""; position: absolute; left: 0; top: 8px; width: 5px; height: 5px;
+  border-radius: 50%; background: var(--h-brass);
+}
+.care-list strong { font-weight: 700; color: var(--h-ink); }
+
+.hall-foot { margin-top: 38px; padding-top: 26px; border-top: 1px solid var(--h-line); text-align: center; }
+.hall-foot-brand {
+  font-family: "Bodoni Moda", "Hahmlet", serif; font-size: 20px;
+  letter-spacing: .34em; padding-left: .34em; color: var(--h-ink);
+}
+.hall-foot-motto {
+  margin-top: 5px; font-family: "Bodoni Moda", "Hahmlet", serif; font-style: italic;
+  font-size: 12px; color: var(--h-soft);
+}
+.hall-foot-line { margin-top: 12px; font-size: 10.5px; letter-spacing: .08em; color: var(--h-soft); }
+.hall-foot-links { margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.hall-foot-links a {
+  font-size: 12px; color: var(--h-ink); text-decoration: underline;
+  text-underline-offset: 3px; text-decoration-color: rgba(154, 114, 54, .6);
+}
+
+/* ── 하단 플로팅 주문 바 ── */
+.order-dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+  padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+  background: rgba(251, 248, 242, .95);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
+  border-top: 1px solid rgba(29, 27, 24, .12);
+  box-shadow: 0 -8px 24px rgba(20, 14, 8, .18);
+  transform: translateY(110%); opacity: 0; visibility: hidden; pointer-events: none;
+  transition: transform .24s ease, opacity .24s ease, visibility 0s linear .24s;
+}
+.order-dock.is-visible {
+  transform: translateY(0); opacity: 1; visibility: visible; pointer-events: auto;
+  transition: transform .24s ease, opacity .24s ease, visibility 0s;
+}
+.order-dock-inner {
+  max-width: 560px; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 7px;
+}
+.order-dock-summary { display: flex; align-items: baseline; justify-content: center; gap: 7px; min-width: 0; }
+.order-dock-label {
+  flex: 0 0 auto; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; color: #7e5a22;
+}
+.order-dock-value {
+  min-width: 0; font-family: "Hahmlet", serif; font-weight: 600;
+  font-size: 12.5px; line-height: 1.3; color: #1d1b18;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.order-dock-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; min-height: 48px; padding: 0 16px; border-radius: 12px;
+  background: #1d1b18; color: #f6f2eb;
+  font-family: "Hahmlet", serif; font-weight: 600; font-size: 14px; letter-spacing: .01em;
+  text-decoration: none; box-shadow: 0 6px 14px rgba(29, 27, 24, .24);
+  transition: transform .12s ease, background .14s ease;
+}
+.order-dock-btn:active { transform: scale(.985); }
+.order-dock-btn:hover { background: #332a21; }
+.order-dock-btn svg { flex: 0 0 auto; width: 15px; height: 15px; }
+body.has-dock .toast { bottom: calc(102px + env(safe-area-inset-bottom)); }
+@media (min-width: 720px) {
+  .order-dock-inner {
+    flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; max-width: 720px;
+  }
+  .order-dock-summary { justify-content: flex-start; }
+  .order-dock-btn { width: auto; }
+}
+
+/* ── 넓은 화면: 브랜드관 레이아웃 ── */
+@media (min-width: 840px) {
+  .hall-nav-inner { justify-content: center; }
+  .hall-inner { max-width: 760px; padding: 0 30px; }
+  .hall-intro { padding: 58px 0 6px; }
+  .hall-intro h2 { font-size: 32px; }
+  .hall-sec { padding-top: 64px; }
+  .sec-head h2 { font-size: 30px; }
+  .look-strip {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+    margin: 12px 0 0; padding: 0; overflow: visible;
+  }
+  .look-shot { flex: none; }
+  .detail-grid { gap: 18px 14px; }
+  .fact-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .care-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .care-grid .care-card:last-child { grid-column: 1 / -1; }
+  .story-duo { gap: 14px; }
 }
 </style>
 </head>
 <body>
-<main class="atelier">
+<nav class="hall-nav" id="hallNav" aria-label="스톨디 브랜드관 섹션 이동">
+  <div class="hall-nav-inner">
+    <a class="hall-chip is-active" href="#atelier">이니셜 미리보기</a>
+    <a class="hall-chip" href="#lookbook">화보</a>
+    <a class="hall-chip" href="#story">공장 스토리</a>
+    <a class="hall-chip" href="#size">사이즈·가격</a>
+  </div>
+</nav>
+
+<main class="atelier" id="atelier">
   <section class="stage" id="stage" aria-label="소매 이니셜 미리보기">
     <div class="frame" id="frame">
       <img id="sleeveImg" src="sleeve_melange.jpg" alt="STORDY 가디건 멜란지 그레이 소매" draggable="false">
@@ -917,7 +1347,284 @@ h1 {
   </section>
 </main>
 
+<!-- ═════════ 스톨디 미니 브랜드관(쇼룸) ═════════ -->
+<section class="hall" id="hall" aria-label="스톨디 미니 브랜드관">
+  <div class="hall-inner">
+    <header class="hall-intro">
+      <span class="hall-intro-eyebrow">STORDY — MINI FLAGSHIP</span>
+      <h2>스톨디 미니 브랜드관</h2>
+      <p>서울 독산동 니트 공장에서 한 장씩 짜는 이니셜 가디건. 화보부터 공장 이야기, 실측 사이즈까지 천천히 둘러보세요.</p>
+    </header>
+
+    <!-- ① 3컬러 화보 & 실물 디테일 -->
+    <section class="hall-sec" id="lookbook" aria-labelledby="lbTitle">
+      <header class="sec-head">
+        <span class="sec-eyebrow">LOOKBOOK · 3 COLORS</span>
+        <h2 id="lbTitle">세 가지 컬러, 하나의 이야기</h2>
+        <p class="sec-lede">멜란지 그레이, 다크 네이비, 옐로우. 어느 컬러든 소매 끝에는 내 이니셜이 인타샤로 짜입니다.</p>
+      </header>
+
+      <div class="color-tabs" role="tablist" aria-label="화보 컬러 선택">
+        <button type="button" class="color-tab" id="lookTabMelange" role="tab" data-look="melange" aria-selected="true" aria-controls="lookPanelMelange">
+          <span class="tab-dot tab-dot--melange" aria-hidden="true"></span>멜란지 그레이
+        </button>
+        <button type="button" class="color-tab" id="lookTabNavy" role="tab" data-look="navy" aria-selected="false" aria-controls="lookPanelNavy" tabindex="-1">
+          <span class="tab-dot tab-dot--navy" aria-hidden="true"></span>다크 네이비
+        </button>
+        <button type="button" class="color-tab" id="lookTabYellow" role="tab" data-look="yellow" aria-selected="false" aria-controls="lookPanelYellow" tabindex="-1">
+          <span class="tab-dot tab-dot--yellow" aria-hidden="true"></span>옐로우
+        </button>
+      </div>
+
+      <!-- 멜란지 그레이 -->
+      <div class="look-panel" id="lookPanelMelange" data-look-panel="melange" role="tabpanel" aria-labelledby="lookTabMelange">
+        <figure class="look-main">
+          <img src="assets/hall/look-melange-1.jpg" alt="스톨디 멜란지 그레이 가디건을 화이트 티셔츠에 입고 선 모델 정면 화보" width="864" height="1152" loading="lazy" decoding="async">
+          <figcaption>
+            <span><span class="cap-name">MELANGE GREY</span><span class="cap-sub">멜란지 그레이 · 스탠딩</span></span>
+            <span class="cap-thread">이니셜 원사<br><b>모카 브라운</b></span>
+          </figcaption>
+        </figure>
+        <div class="look-strip" aria-label="멜란지 그레이 착용 컷 더 보기">
+          <figure class="look-shot"><img src="assets/hall/look-melange-2.jpg" alt="멜란지 그레이 가디건 착용 클로즈업" width="600" height="800" loading="lazy" decoding="async"><figcaption>클로즈업</figcaption></figure>
+          <figure class="look-shot"><img src="assets/hall/look-melange-3.jpg" alt="멜란지 그레이 가디건을 입고 스툴에 앉은 모습" width="600" height="800" loading="lazy" decoding="async"><figcaption>스툴 착석</figcaption></figure>
+          <figure class="look-shot"><img src="assets/hall/look-melange-4.jpg" alt="멜란지 그레이 가디건 측면 착용 컷" width="600" height="800" loading="lazy" decoding="async"><figcaption>측면</figcaption></figure>
+        </div>
+        <div class="detail-head"><h3>실물 디테일</h3><span>DETAIL POINT</span></div>
+        <div class="detail-grid">
+          <figure class="detail-card">
+            <img src="assets/hall/det-melange-initial.jpg" alt="멜란지 그레이 소매 고무단 위에 짜 넣은 모카 브라운 인타샤 이니셜" width="760" height="950" loading="lazy" decoding="async">
+            <figcaption><h4>소매 끝 인타샤 이니셜</h4><p>자수도 프린트도 아닌, 편직 단계에서 원사를 교차해 짜 넣은 이니셜. 멜란지 그레이에는 모카 브라운 원사로 짜입니다.</p></figcaption>
+          </figure>
+          <figure class="detail-card">
+            <img src="assets/hall/det-melange-slogo.jpg" alt="멜란지 그레이 등판 오른쪽 고무단 위 S 로고" width="760" height="950" loading="lazy" decoding="async">
+            <figcaption><h4>등판 S 로고</h4><p>뒤판 오른쪽 고무단 위, 작은 S 로고까지 니트로 짜 넣었습니다.</p></figcaption>
+          </figure>
+          <figure class="detail-card">
+            <img src="assets/hall/det-melange-cable.jpg" alt="멜란지 그레이 고무단 위 꽈배기 케이블 패턴" width="760" height="950" loading="lazy" decoding="async">
+            <figcaption><h4>꽈배기 케이블</h4><p>입었을 때 앞판 오른쪽 고무단 위로 잔잔한 꽈배기 패턴이 흐릅니다.</p></figcaption>
+          </figure>
+          <figure class="detail-card">
+            <img class="is-top" src="assets/hall/det-melange-vneck.jpg" alt="멜란지 그레이 4버튼 V넥 고무단 디테일" width="756" height="1344" loading="lazy" decoding="async">
+            <figcaption><h4>4버튼 V넥</h4><p>촘촘한 고무단이 목선과 앞여밈을 단정하게 잡아 주고, 4개의 버튼으로 여밉니다.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 다크 네이비 -->
+      <div class="look-panel" id="lookPanelNavy" data-look-panel="navy" role="tabpanel" aria-labelledby="lookTabNavy" hidden>
+        <figure class="look-main">
+          <img src="assets/hall/look-navy-1.jpg" alt="스톨디 다크 네이비 가디건을 입고 스툴에 앉아 있는 모델 화보" width="864" height="1152" loading="lazy" decoding="async">
+          <figcaption>
+            <span><span class="cap-name">DARK NAVY</span><span class="cap-sub">다크 네이비 · 스툴 착석</span></span>
+            <span class="cap-thread">이니셜 원사<br><b>웜 베이지</b></span>
+          </figcaption>
+        </figure>
+        <div class="look-strip" aria-label="다크 네이비 착용 컷 더 보기">
+          <figure class="look-shot"><img src="assets/hall/look-navy-2.jpg" alt="다크 네이비 가디건 착용 클로즈업" width="600" height="800" loading="lazy" decoding="async"><figcaption>클로즈업</figcaption></figure>
+          <figure class="look-shot"><img src="assets/hall/look-navy-3.jpg" alt="다크 네이비 가디건을 데님 팬츠에 입고 선 모습" width="600" height="800" loading="lazy" decoding="async"><figcaption>데님 팬츠</figcaption></figure>
+          <figure class="look-shot"><img src="assets/hall/look-navy-4.jpg" alt="다크 네이비 가디건 등판 착용 컷" width="600" height="800" loading="lazy" decoding="async"><figcaption>백 뷰</figcaption></figure>
+        </div>
+        <div class="detail-head"><h3>실물 디테일</h3><span>DETAIL POINT</span></div>
+        <div class="detail-grid">
+          <figure class="detail-card">
+            <img src="assets/hall/det-navy-initial.jpg" alt="다크 네이비 소매 고무단 위에 짜 넣은 웜 베이지 인타샤 이니셜" width="760" height="950" loading="lazy" decoding="async">
+            <figcaption><h4>소매 끝 인타샤 이니셜</h4><p>자수도 프린트도 아닌, 편직 단계에서 원사를 교차해 짜 넣은 이니셜. 다크 네이비에는 웜 베이지 원사로 짜입니다.</p></figcaption>
+          </figure>
+          <figure class="detail-card">
+            <img src="assets/hall/det-navy-slogo.jpg" alt="다크 네이비 등판 오른쪽 고무단 위 S 로고" width="760" height="950" loading="lazy" decoding="async">
+            <figcaption><h4>등판 S 로고</h4><p>뒤판 오른쪽 고무단 위, 작은 S 로고까지 니트로 짜 넣었습니다.</p></figcaption>
+          </figure>
+          <figure class="detail-card">
+            <img src="assets/hall/det-navy-cable.jpg" alt="다크 네이비 고무단 위 꽈배기 케이블 패턴" width="760" height="950" loading="lazy" decoding="async">
+            <figcaption><h4>꽈배기 케이블</h4><p>입었을 때 앞판 오른쪽 고무단 위로 잔잔한 꽈배기 패턴이 흐릅니다.</p></figcaption>
+          </figure>
+          <figure class="detail-card">
+            <img class="is-top" src="assets/hall/det-navy-vneck.jpg" alt="다크 네이비 4버튼 V넥 고무단 디테일" width="756" height="1344" loading="lazy" decoding="async">
+            <figcaption><h4>4버튼 V넥</h4><p>촘촘한 고무단이 목선과 앞여밈을 단정하게 잡아 주고, 4개의 버튼으로 여밉니다.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 옐로우 -->
+      <div class="look-panel" id="lookPanelYellow" data-look-panel="yellow" role="tabpanel" aria-labelledby="lookTabYellow" hidden>
+        <figure class="look-main">
+          <img src="assets/hall/look-yellow-1.jpg" alt="스톨디 옐로우 가디건을 입고 스툴에 앉아 있는 모델 화보" width="864" height="1152" loading="lazy" decoding="async">
+          <figcaption>
+            <span><span class="cap-name">YELLOW</span><span class="cap-sub">옐로우 · 스툴 착석</span></span>
+            <span class="cap-thread">이니셜 원사<br><b>크림 아이보리</b></span>
+          </figcaption>
+        </figure>
+        <div class="look-strip" aria-label="옐로우 착용 컷 더 보기">
+          <figure class="look-shot"><img src="assets/hall/look-yellow-2.jpg" alt="옐로우 가디건 소매 이니셜 클로즈업" width="600" height="800" loading="lazy" decoding="async"><figcaption>소매 클로즈업</figcaption></figure>
+          <figure class="look-shot"><img src="assets/hall/look-yellow-3.jpg" alt="옐로우 가디건을 입고 걸어오는 모습" width="600" height="800" loading="lazy" decoding="async"><figcaption>워킹</figcaption></figure>
+          <figure class="look-shot"><img src="assets/hall/look-yellow-4.jpg" alt="옐로우 가디건을 입고 선 모델 정면" width="600" height="800" loading="lazy" decoding="async"><figcaption>스탠딩</figcaption></figure>
+        </div>
+        <div class="detail-head"><h3>실물 디테일</h3><span>DETAIL POINT</span></div>
+        <div class="detail-grid">
+          <figure class="detail-card">
+            <img src="assets/hall/det-yellow-initial.jpg" alt="옐로우 소매 고무단 위에 짜 넣은 크림 아이보리 인타샤 이니셜" width="760" height="950" loading="lazy" decoding="async">
+            <figcaption><h4>소매 끝 인타샤 이니셜</h4><p>자수도 프린트도 아닌, 편직 단계에서 원사를 교차해 짜 넣은 이니셜. 옐로우에는 크림 아이보리 원사로 짜입니다.</p></figcaption>
+          </figure>
+          <figure class="detail-card">
+            <img src="assets/hall/det-yellow-slogo.jpg" alt="옐로우 등판 오른쪽 고무단 위 S 로고" width="760" height="950" loading="lazy" decoding="async">
+            <figcaption><h4>등판 S 로고</h4><p>뒤판 오른쪽 고무단 위, 작은 S 로고까지 니트로 짜 넣었습니다.</p></figcaption>
+          </figure>
+          <figure class="detail-card">
+            <img src="assets/hall/det-yellow-cable.jpg" alt="옐로우 고무단 위 꽈배기 케이블 패턴" width="760" height="950" loading="lazy" decoding="async">
+            <figcaption><h4>꽈배기 케이블</h4><p>입었을 때 앞판 오른쪽 고무단 위로 잔잔한 꽈배기 패턴이 흐릅니다.</p></figcaption>
+          </figure>
+          <figure class="detail-card">
+            <img class="is-top" src="assets/hall/det-yellow-vneck.jpg" alt="옐로우 4버튼 V넥 고무단 디테일" width="756" height="1344" loading="lazy" decoding="async">
+            <figcaption><h4>4버튼 V넥</h4><p>촘촘한 고무단이 목선과 앞여밈을 단정하게 잡아 주고, 4개의 버튼으로 여밉니다.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② 독산동 공장 & 소재 스토리 -->
+    <section class="hall-sec" id="story" aria-labelledby="storyTitle">
+      <header class="sec-head">
+        <span class="sec-eyebrow">THE FACTORY · SEOUL DOKSAN-DONG</span>
+        <h2 id="storyTitle">독산동 작업실에서,<br>한 장씩 짜는 가디건</h2>
+        <p class="sec-lede">스톨디는 서울 독산동의 니트 공장 ‘디 팩토리’가 직접 만듭니다. 13년간 백화점 브랜드의 니트를 짜 온 손과 기계 그대로.</p>
+      </header>
+
+      <div class="fact-grid">
+        <div class="fact"><strong>13<em>년</em></strong><span>백화점 브랜드 니트를 짜 온 시간</span></div>
+        <div class="fact"><strong>12<em>게이지</em></strong><span>시마세이키 편물기로 짜는 촘촘한 결</span></div>
+        <div class="fact"><strong>90<em> · </em>10</strong><span>울 90% · 캐시미어 10% 원사</span></div>
+        <div class="fact"><strong>1<em>장씩</em></strong><span>주문 후 한 장씩 편직하는 주문제작</span></div>
+      </div>
+
+      <figure class="story-photo">
+        <img src="assets/hall/factory-floor.jpg" alt="서울 독산동 디 팩토리 공장 안의 시마세이키 편물기 줄과 원사 콘" width="1200" height="900" loading="lazy" decoding="async">
+        <figcaption>독산동 공장의 편물기 줄 — 시마세이키 10·12·14게이지 편물기를 갖추고 있습니다.</figcaption>
+      </figure>
+
+      <div class="story-copy">
+        <p><strong>스톨디는 서울 독산동의 니트 공장 ‘디 팩토리’가 만듭니다.</strong> 지난 13년 동안 백화점 브랜드의 니트를 짜 온 시마세이키 편물기와 작업대가 지금도 같은 자리에서 돌아갑니다.</p>
+        <p>원사는 <strong>울 90%와 캐시미어 10%</strong>. 보송한 촉감과 탄탄한 결을 함께 내도록 시마세이키 12게이지 편물기로 촘촘하게 짭니다.</p>
+        <p>소매 끝 이니셜은 자수나 프린트가 아닙니다. 편직 단계에서 원사를 교차해 짜 넣는 <strong>인타샤(Intarsia) 공법</strong>이라, 니트 코의 결을 따라 미세한 계단 질감이 이니셜에도 그대로 남습니다.</p>
+        <p>주문이 들어오면 한 장씩 짭니다. 결제 후 영업일 14일 이내에 발송됩니다.</p>
+      </div>
+
+      <figure class="story-photo">
+        <img src="assets/hall/factory-knit.jpg" alt="가동 중인 편물기의 캐리지와 바늘판" width="1200" height="900" loading="lazy" decoding="async">
+        <figcaption>가동 중인 편물기. 캐리지가 좌우로 오가며 한 줄씩 코를 짭니다.</figcaption>
+      </figure>
+
+      <div class="story-duo">
+        <figure>
+          <img class="is-yarn" src="assets/hall/factory-yarn.jpg" alt="편물기 위에 올라간 흰색 원사 콘" width="700" height="933" loading="lazy" decoding="async">
+          <figcaption>편물기 위에 올라간 원사 콘</figcaption>
+        </figure>
+        <figure>
+          <img class="is-winding" src="assets/hall/factory-winding.jpg" alt="공장 창가의 원사 설비" width="900" height="675" loading="lazy" decoding="async">
+          <figcaption>공장 창가의 설비</figcaption>
+        </figure>
+      </div>
+
+      <div class="story-quote">
+        <blockquote>“질 좋은 나만의 니트”</blockquote>
+        <cite>STORDY · WEAR YOUR STORY</cite>
+      </div>
+
+      <h3 class="sub-title">한 장이 완성되기까지 <span>HOW IT’S MADE</span></h3>
+      <ol class="steps">
+        <li><strong>원사 준비</strong><span>울 90% · 캐시미어 10% 원사를 콘에 올리고 편물기 옆에 세웁니다.</span></li>
+        <li><strong>인타샤 편직</strong><span>한 줄씩 코를 짜다가 이니셜 자리에서 원사를 교차해 짜 넣습니다.</span></li>
+        <li><strong>마무리 · 검품</strong><span>고무단과 여밈을 다듬고, 한 장씩 검품해 포장합니다.</span></li>
+      </ol>
+    </section>
+
+    <!-- ③ 가격 · 4사이즈 실측표 & 세탁 안내 -->
+    <section class="hall-sec" id="size" aria-labelledby="sizeTitle">
+      <header class="sec-head">
+        <span class="sec-eyebrow">SIZE · PRICE · CARE</span>
+        <h2 id="sizeTitle">가격 · 실측 사이즈 · 세탁 안내</h2>
+        <p class="sec-lede">남녀공용 4버튼 V넥, M / L / XL / 2XL 4가지 사이즈. 아래 실측표를 참고해 주세요.</p>
+      </header>
+
+      <div class="price-card">
+        <div class="price-main">
+          <span class="price-now">129,000<small>원</small></span>
+          <span class="price-was">정상가 149,000원</span>
+          <span class="price-save">런칭 특가 · 20,000원 할인</span>
+        </div>
+        <ul class="price-perks">
+          <li>무료배송 · 주문제작, 결제 후 영업일 14일 이내 발송</li>
+          <li>이니셜 인타샤 직조 무료 (영문 대·소문자·마침표 포함 최대 8자)</li>
+          <li>색상 3종 · 사이즈 4종 · 폰트 5종 (또는 ‘이니셜 없음’)</li>
+        </ul>
+      </div>
+
+      <h3 class="sub-title">실측 사이즈 <span>SIZE GUIDE · cm</span></h3>
+      <div class="size-scroll">
+        <table class="size-table">
+          <caption class="sr-only">스톨디 가디건 실측 사이즈표 (단위 cm)</caption>
+          <thead>
+            <tr><th scope="col">사이즈</th><th scope="col">어깨너비</th><th scope="col">가슴단면</th><th scope="col">총장</th><th scope="col">소매길이</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">M</th><td>53</td><td>56</td><td>66</td><td>59</td></tr>
+            <tr><th scope="row">L</th><td>54.5</td><td>59</td><td>68</td><td>60</td></tr>
+            <tr class="is-model"><th scope="row">XL</th><td>56</td><td>62</td><td>70</td><td>61</td></tr>
+            <tr><th scope="row">2XL</th><td>57.5</td><td>65</td><td>72</td><td>62</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="size-note">단위 cm · 실측 치수는 측정 방법·위치에 따라 1~2cm 오차가 있을 수 있습니다. 모델(180cm / 75kg)은 XL 사이즈를 착용했습니다.</p>
+
+      <div class="care-grid">
+        <div class="care-card">
+          <h3>소재</h3>
+          <p class="material-ratio">WOOL 90% · CASHMERE 10%</p>
+          <p>울의 탄탄함과 캐시미어의 부드러움을 함께 담은 원사로, 서울 독산동 자체 공장에서 국내 생산합니다.</p>
+        </div>
+        <div class="care-card">
+          <h3>세탁 안내</h3>
+          <ul class="care-list">
+            <li>고유의 부드러운 촉감과 핏을 오래 유지하시려면 <strong>드라이클리닝을 적극 권장</strong>드립니다.</li>
+            <li>물세탁(손세탁·세탁기)은 원단 결이 상할 수 있어 가급적 피해 주세요.</li>
+            <li>보관 시에는 옷걸이보다 접어서 통풍이 잘되는 곳에 보관해 주세요.</li>
+            <li>기계건조 · 표백제 사용은 피해 주세요.</li>
+            <li>다림질 시에는 헝겊을 대고 낮은 온도로 다려 주세요.</li>
+          </ul>
+        </div>
+        <div class="care-card">
+          <h3>주문 제작 안내</h3>
+          <p>주문 제작(이니셜 직조) 상품은 제작 시작 후 단순 변심 교환·환불이 불가합니다. 이니셜을 새기지 않으실 때는 스토어 옵션에서 ‘이니셜 없음’을 고르고, ‘이니셜 문구’ 칸에 ‘없음’을 적어 주세요.</p>
+        </div>
+      </div>
+
+      <footer class="hall-foot">
+        <div class="hall-foot-brand">STORDY</div>
+        <div class="hall-foot-motto">Wear Your Story</div>
+        <div class="hall-foot-line">서울 독산동에서 만듭니다 · WOOL 90 · CASHMERE 10 · MADE IN KOREA</div>
+        <div class="hall-foot-links">
+          <a href="https://smartstore.naver.com/stordy" target="_blank" rel="noopener noreferrer">스마트스토어 스토어 홈</a>
+        </div>
+      </footer>
+    </section>
+  </div>
+</section>
+
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<!-- 하단 플로팅 주문 바: 아틀리에 주문 버튼이 화면을 벗어나면 나타난다 -->
+<div class="order-dock" id="orderDock" aria-hidden="true">
+  <div class="order-dock-inner">
+    <div class="order-dock-summary">
+      <span class="order-dock-label">지금 고른 이니셜</span>
+      <strong class="order-dock-value" id="dockSummary">멜란지 그레이 · Magneto · Kim.d.y</strong>
+    </div>
+    <a class="order-dock-btn" id="dockOrderCta" href="https://smartstore.naver.com/stordy/products/13973543263" target="_blank" rel="noopener noreferrer" aria-label="스마트스토어에서 주문하기 — 이니셜을 복사하고 스토어 새 창을 엽니다">
+      <span>스마트스토어에서 주문하기</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+    </a>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -1080,6 +1787,13 @@ h1 {
   var colorBtns = Array.prototype.slice.call(document.querySelectorAll("[data-color]"));
   var fontBtns = Array.prototype.slice.call(document.querySelectorAll("[data-font]"));
   var presetBtns = Array.prototype.slice.call(document.querySelectorAll("[data-text]"));
+  /* 브랜드관: 화보 컬러 탭 · 상단 칩 · 하단 플로팅 주문 바 */
+  var lookTabs = Array.prototype.slice.call(document.querySelectorAll("[data-look]"));
+  var lookPanels = Array.prototype.slice.call(document.querySelectorAll("[data-look-panel]"));
+  var navChips = Array.prototype.slice.call(document.querySelectorAll(".hall-chip"));
+  var dock = document.getElementById("orderDock");
+  var dockCta = document.getElementById("dockOrderCta");
+  var dockSummary = document.getElementById("dockSummary");
 
   var frameScale = 1;
 
@@ -1514,6 +2228,7 @@ h1 {
     if (copyInitialsValue) copyInitialsValue.textContent = initialsValue();
     if (guideInitials) guideInitials.textContent = initialsValue();
     if (guideOptions) guideOptions.textContent = c.name + " · " + f.name;
+    if (dockSummary) dockSummary.textContent = orderLine();
 
     var len = state.text.length;
     var countText = len + " / 8";
@@ -1600,28 +2315,28 @@ h1 {
   /* ── 주문하기 CTA: 클릭 즉시 현재 이니셜을 복사한 뒤 스마트스토어 새 창 열기 ──
      target="_blank" 링크는 그대로 두고, 이동 전 같은 클릭 핸들러 안에서
      동기식(execCommand) 복사와 Clipboard API를 모두 시도해 인앱 브라우저에서도 확실히 복사한다. */
-  if (orderCta) {
-    orderCta.addEventListener("click", function () {
-      var val = initialsValue();
-      var okMsg = "이니셜 ‘" + val + "’ 복사 완료! 스토어 ‘이니셜 문구’ 칸에 붙여넣어 주세요";
-      var failMsg = "복사가 어려워요. 위 ‘내 옵션’을 길게 눌러 복사해 주세요";
-      var syncOk = false;
-      try { syncOk = legacyCopy(val); } catch (e) { syncOk = false; }
-      if (syncOk) showToast(okMsg);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        try {
-          navigator.clipboard.writeText(val).then(
-            function () { if (!syncOk) showToast(okMsg); },
-            function () { if (!syncOk) showToast(failMsg); }
-          );
-        } catch (e2) {
-          if (!syncOk) showToast(failMsg);
-        }
-      } else if (!syncOk) {
-        showToast(failMsg);
+  function copyInitialsForOrder() {
+    var val = initialsValue();
+    var okMsg = "이니셜 ‘" + val + "’ 복사 완료! 스토어 ‘이니셜 문구’ 칸에 붙여넣어 주세요";
+    var failMsg = "복사가 어려워요. 위 ‘내 옵션’을 길게 눌러 복사해 주세요";
+    var syncOk = false;
+    try { syncOk = legacyCopy(val); } catch (e) { syncOk = false; }
+    if (syncOk) showToast(okMsg);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(val).then(
+          function () { if (!syncOk) showToast(okMsg); },
+          function () { if (!syncOk) showToast(failMsg); }
+        );
+      } catch (e2) {
+        if (!syncOk) showToast(failMsg);
       }
-    });
+    } else if (!syncOk) {
+      showToast(failMsg);
+    }
   }
+  if (orderCta) orderCta.addEventListener("click", copyInitialsForOrder);
+  if (dockCta) dockCta.addEventListener("click", copyInitialsForOrder);
 
   var toastTimer = 0;
   function showToast(message) {
@@ -1695,9 +2410,75 @@ h1 {
     }
   }
 
+  /* ── 브랜드관: 3컬러 화보 탭 ── */
+  lookTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var key = tab.getAttribute("data-look");
+      lookTabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.setAttribute("tabindex", on ? "0" : "-1");
+      });
+      lookPanels.forEach(function (p) {
+        p.hidden = p.getAttribute("data-look-panel") !== key;
+      });
+    });
+    tab.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      var i = lookTabs.indexOf(tab);
+      var next = lookTabs[(i + (e.key === "ArrowRight" ? 1 : -1) + lookTabs.length) % lookTabs.length];
+      if (next) { next.focus(); next.click(); }
+    });
+  });
+
+  /* ── 상단 칩 현재 섹션 표시 + 하단 플로팅 주문 바 ── */
+  var navBar = document.getElementById("hallNav");
+  var navH = navBar ? navBar.offsetHeight : 46;
+  var navSections = navChips.map(function (chip) {
+    var href = chip.getAttribute("href") || "";
+    return { chip: chip, el: document.getElementById(href.slice(1)) };
+  }).filter(function (s) { return !!s.el; });
+
+  var scrollTicking = false;
+  function updateScrollUI() {
+    scrollTicking = false;
+    /* 아틀리에의 주문 버튼이 화면 위로 지나가면 하단 주문 바를 띄운다 */
+    if (dock && orderCta) {
+      var r = orderCta.getBoundingClientRect();
+      var show = r.bottom < navH + 6;
+      if (show !== dock.classList.contains("is-visible")) {
+        dock.classList.toggle("is-visible", show);
+        dock.setAttribute("aria-hidden", show ? "false" : "true");
+        document.body.classList.toggle("has-dock", show);
+      }
+    }
+    /* 지금 보고 있는 섹션의 칩을 진하게 */
+    var active = null;
+    for (var i = 0; i < navSections.length; i++) {
+      var top = navSections[i].el.getBoundingClientRect().top;
+      if (top - navH - 60 <= 0) active = navSections[i];
+    }
+    for (var j = 0; j < navSections.length; j++) {
+      var on = navSections[j] === active;
+      navSections[j].chip.classList.toggle("is-active", on);
+      if (on) navSections[j].chip.setAttribute("aria-current", "true");
+      else navSections[j].chip.removeAttribute("aria-current");
+    }
+  }
+  function requestScrollUI() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(updateScrollUI);
+  }
+  window.addEventListener("scroll", requestScrollUI, { passive: true });
+  window.addEventListener("resize", requestScrollUI);
+  window.addEventListener("orientationchange", function () { setTimeout(requestScrollUI, 120); });
+  window.addEventListener("load", requestScrollUI);
+
   /* 처음 그리기 */
   render();
   layoutStage();
+  updateScrollUI();
 
   if (window.ResizeObserver) {
     new ResizeObserver(function () { layoutStage(); }).observe(stage);
