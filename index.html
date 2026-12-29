@@ -613,22 +613,86 @@ h1 {
 }
 .btn-order:hover { background: #332A21; }
 .btn-order svg { width: 17px; height: 17px; }
-.actions-note {
-  margin: 12px 4px 0;
+/* 스토어 주문 전 확인 안내 박스 — 아이보리/베이지 카드 + 황동 테두리 */
+.store-guide {
+  margin: 0 0 13px;
+  padding: 12px 13px 11px 14px;
+  border: 1px solid rgba(166, 124, 61, .42);
+  border-left: 3px solid var(--brass);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #FCF8EF 0%, #F5EEDD 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 2px 8px rgba(50, 32, 14, .07);
+}
+.store-guide-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 9px;
+  font-family: "Hahmlet", serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: .005em;
+  color: #241E18;
+}
+.store-guide-title svg { flex: 0 0 auto; width: 16px; height: 16px; color: #9A7236; }
+.store-guide-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.store-guide-list li { display: flex; flex-direction: column; gap: 2px; }
+.store-guide-key {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
   font-size: 12px;
-  line-height: 1.6;
-  color: var(--ink-soft);
-  text-align: center;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: .03em;
+  color: #7E5A22;
 }
-.actions-note .note-step { display: block; }
-.actions-note strong { color: var(--ink); font-weight: 600; }
-.actions-note .note-sub {
+.store-guide-chip {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid rgba(166, 124, 61, .38);
+  border-radius: 999px;
+  background: rgba(166, 124, 61, .15);
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: #241E18;
+  overflow-wrap: anywhere;
+}
+.store-guide-text {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #3E342A;
+}
+.store-guide-text strong { font-weight: 700; color: #241E18; }
+.store-guide-now {
   display: block;
-  margin-top: 4px;
-  font-size: 11.5px;
-  color: var(--ink-soft);
-  opacity: .92;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #5B5044;
 }
+.store-guide-now strong { font-weight: 600; color: #241E18; }
+.store-guide-sub {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(166, 124, 61, .40);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #5B5044;
+}
+.store-guide-sub strong { font-weight: 600; color: #3E342A; }
 
 /* 토스트 */
 .toast {
@@ -812,7 +876,26 @@ h1 {
           <span class="order-summary-label" id="h-order">내 옵션</span>
           <strong class="order-summary-value" id="orderSummary">멜란지 그레이 · Magneto · Kim.d.y</strong>
         </div>
-        <button type="button" class="btn-copy-initials" id="copyInitialsBtn" aria-label="이니셜 문구 복사" aria-describedby="actionsNote">
+        <div class="store-guide" id="storeGuide" role="note" aria-labelledby="storeGuideTitle">
+          <p class="store-guide-title" id="storeGuideTitle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.4v.1"/></svg>
+            <span>스토어 주문 전 꼭 확인하세요</span>
+          </p>
+          <ul class="store-guide-list">
+            <li>
+              <span class="store-guide-key">이니셜 문구 <span class="store-guide-chip" id="guideInitials">Kim.d.y</span></span>
+              <span class="store-guide-text"><strong>주문하기</strong> 버튼을 누르면 자동 복사돼요 → 스토어 ‘이니셜 문구’ 칸에 붙여넣기</span>
+            </li>
+            <li>
+              <span class="store-guide-key">색상 · 사이즈 · 폰트</span>
+              <span class="store-guide-text">스토어에서 직접 골라 주세요
+                <span class="store-guide-now">현재 고른 옵션: <strong id="guideOptions">멜란지 그레이 · Magneto</strong></span>
+              </span>
+            </li>
+          </ul>
+          <p class="store-guide-sub">이니셜 없이 주문할 때는 ‘폰트 선택’에서 <strong>‘이니셜 없음’</strong>을 고르고, ‘이니셜 문구’ 칸엔 <strong>‘없음’</strong>을 적어 주세요.</p>
+        </div>
+        <button type="button" class="btn-copy-initials" id="copyInitialsBtn" aria-label="이니셜 문구 복사">
           <span class="copy-initials-head">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
             <span>이니셜 복사</span>
@@ -823,7 +906,6 @@ h1 {
           <span>스톨디 스마트스토어에서 주문하기</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
         </a>
-        <p class="actions-note" id="actionsNote"><span class="note-step"><strong>주문하기</strong> 버튼을 누르면 이니셜이 자동 복사돼요 · 스토어 ‘이니셜 문구’ 칸에 붙여넣고 <strong>컬러·사이즈·폰트</strong>를 골라 주세요</span><span class="note-sub">이니셜 없이 받으시려면 ‘폰트 선택’에서 ‘이니셜 없음’을 고르고, ‘이니셜 문구’ 칸에는 ‘없음’이라고 적어 주세요.</span></p>
       </section>
 
       <footer class="note">
@@ -990,6 +1072,8 @@ h1 {
   var orderSummary = document.getElementById("orderSummary");
   var copyInitialsBtn = document.getElementById("copyInitialsBtn");
   var copyInitialsValue = document.getElementById("copyInitialsValue");
+  var guideInitials = document.getElementById("guideInitials");
+  var guideOptions = document.getElementById("guideOptions");
   var orderCta = document.getElementById("orderCta");
   var toast = document.getElementById("toast");
   var specimens = Array.prototype.slice.call(document.querySelectorAll(".specimen"));
@@ -1428,6 +1512,8 @@ h1 {
     hangtagColor.textContent = c.en;
     if (orderSummary) orderSummary.textContent = orderLine();
     if (copyInitialsValue) copyInitialsValue.textContent = initialsValue();
+    if (guideInitials) guideInitials.textContent = initialsValue();
+    if (guideOptions) guideOptions.textContent = c.name + " · " + f.name;
 
     var len = state.text.length;
     var countText = len + " / 8";
