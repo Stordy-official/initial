@@ -565,6 +565,55 @@ h1 {
   border-color: var(--brass);
   color: var(--brass);
 }
+/* 스마트스토어 ‘이니셜 문구’ 칸에 그대로 붙여넣을 이니셜 복사 버튼 */
+.btn-copy-initials {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 16px;
+  margin-bottom: 10px;
+  border: 1.5px solid var(--brass);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .5);
+  color: var(--ink);
+  font-family: "Hahmlet", serif;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .12s ease, background .14s ease, border-color .14s ease, color .14s ease;
+}
+.btn-copy-initials:active { transform: scale(.985); }
+.btn-copy-initials:hover { background: rgba(255, 255, 255, .76); }
+.copy-initials-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .02em;
+  color: var(--ink-soft);
+}
+.copy-initials-head svg { flex: 0 0 auto; width: 16px; height: 16px; }
+.copy-initials-value {
+  min-width: 0;
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.25;
+  color: var(--ink);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.btn-copy-initials.is-copied {
+  border-color: var(--brass);
+  background: var(--brass-soft);
+}
+.btn-copy-initials.is-copied .copy-initials-head,
+.btn-copy-initials.is-copied .copy-initials-value { color: var(--brass); }
 .btn-order {
   margin-top: 10px;
   border: 1.5px solid var(--ink);
@@ -580,6 +629,15 @@ h1 {
   line-height: 1.6;
   color: var(--ink-soft);
   text-align: center;
+}
+.actions-note .note-step { display: block; }
+.actions-note strong { color: var(--ink); font-weight: 600; }
+.actions-note .note-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  opacity: .92;
 }
 
 /* 토스트 */
@@ -764,15 +822,22 @@ h1 {
           <span class="order-summary-label" id="h-order">내 옵션</span>
           <strong class="order-summary-value" id="orderSummary">멜란지 그레이 · Magneto · Kim.d.y</strong>
         </div>
+        <button type="button" class="btn-copy-initials" id="copyInitialsBtn" aria-label="이니셜 문구 복사" aria-describedby="actionsNote">
+          <span class="copy-initials-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <span>이니셜 복사</span>
+          </span>
+          <strong class="copy-initials-value" id="copyInitialsValue">Kim.d.y</strong>
+        </button>
         <button type="button" class="btn btn-copy" id="copyBtn" aria-describedby="actionsNote">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-          <span>내가 만든 옵션 복사하기</span>
+          <span>전체 옵션 복사하기</span>
         </button>
         <a class="btn btn-order" id="orderCta" href="https://smartstore.naver.com/stordy/products/13973543263" target="_blank" rel="noopener noreferrer">
           <span>스톨디 스마트스토어에서 주문하기</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
         </a>
-        <p class="actions-note" id="actionsNote">스마트스토어에서 컬러·사이즈를 고른 뒤 ‘이니셜 문구’ 칸에 같은 이니셜을 적어 주세요.</p>
+        <p class="actions-note" id="actionsNote"><span class="note-step">1. 위에서 <strong>이니셜 복사</strong>를 누른 뒤 스마트스토어 ‘이니셜 문구’ 칸에 붙여넣기</span><span class="note-step">2. <strong>컬러 · 사이즈 · 이니셜 선택(폰트)</strong> 고르고 주문하기</span><span class="note-sub">이니셜 없이 받으시려면 ‘이니셜 선택’에서 ‘이니셜 없음’을 고르고, ‘이니셜 문구’ 칸에는 ‘없음’이라고 적어 주세요.</span></p>
       </section>
 
       <footer class="note">
@@ -938,6 +1003,8 @@ h1 {
   var hangtagColor = document.getElementById("hangtagColor");
   var orderSummary = document.getElementById("orderSummary");
   var copyBtn = document.getElementById("copyBtn");
+  var copyInitialsBtn = document.getElementById("copyInitialsBtn");
+  var copyInitialsValue = document.getElementById("copyInitialsValue");
   var toast = document.getElementById("toast");
   var specimens = Array.prototype.slice.call(document.querySelectorAll(".specimen"));
   var colorBtns = Array.prototype.slice.call(document.querySelectorAll("[data-color]"));
@@ -1374,6 +1441,7 @@ h1 {
     fontHint.textContent = f.name;
     hangtagColor.textContent = c.en;
     if (orderSummary) orderSummary.textContent = orderLine();
+    if (copyInitialsValue) copyInitialsValue.textContent = initialsValue();
 
     var len = state.text.length;
     var countText = len + " / 8";
@@ -1400,6 +1468,26 @@ h1 {
   function orderLine() {
     var text = (state.text && state.text.replace(/\s+/g, "")) ? state.text.replace(/^\s+|\s+$/g, "") : "이니셜 미입력";
     return COLORS[state.color].name + " · " + FONTS[state.font].name + " · " + text;
+  }
+
+  /* ── 스마트스토어 ‘이니셜 문구’ 칸에 그대로 붙여넣을 값 ── */
+  function initialsValue() {
+    var t = (state.text || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+    return t ? t : "없음";
+  }
+
+  if (copyInitialsBtn) {
+    copyInitialsBtn.addEventListener("click", function () {
+      copyText(initialsValue(), function (ok) {
+        if (ok) {
+          showToast("이니셜 복사 완료! 스마트스토어 ‘이니셜 문구’ 칸에 붙여넣어 주세요");
+          copyInitialsBtn.classList.add("is-copied");
+          setTimeout(function () { copyInitialsBtn.classList.remove("is-copied"); }, 1600);
+        } else {
+          showToast("복사가 어려워요. 위 ‘내 옵션’을 길게 눌러 복사해 주세요");
+        }
+      });
+    });
   }
 
   /* ── 클립보드 복사: 최신 API 우선, 구형 인앱 브라우저(WebView)는 textarea + execCommand로 대체 ── */
@@ -1454,7 +1542,7 @@ h1 {
       var line = orderLine();
       copyText(line, function (ok) {
         if (ok) {
-          showToast("복사 완료! 스마트스토어 주문 시 참고해 주세요");
+          showToast("전체 옵션 복사 완료! 스마트스토어 주문 시 참고해 주세요");
           copyBtn.classList.add("is-copied");
           setTimeout(function () { copyBtn.classList.remove("is-copied"); }, 1600);
         } else {
