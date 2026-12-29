@@ -802,15 +802,15 @@ h1 {
   border-bottom: 1px solid rgba(29, 27, 24, .10);
 }
 .hall-nav-inner {
-  max-width: 980px; height: 100%; margin: 0 auto; padding: 0 12px;
-  display: flex; align-items: center; gap: 6px;
+  max-width: 980px; height: 100%; margin: 0 auto; padding: 0 10px;
+  display: flex; align-items: center; gap: 5px;
   overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
 .hall-nav-inner::-webkit-scrollbar { display: none; }
 .hall-chip {
   flex: 0 0 auto;
   display: inline-flex; align-items: center; justify-content: center;
-  height: 32px; padding: 0 12px; border-radius: 999px;
+  height: 32px; padding: 0 9px; border-radius: 999px;
   border: 1px solid rgba(29, 27, 24, .16);
   background: rgba(255, 255, 255, .55);
   color: #241E18; font-size: 12px; font-weight: 600; letter-spacing: .01em; line-height: 1;
@@ -963,7 +963,38 @@ h1 {
 }
 .detail-card p { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--h-soft); }
 
-/* ── 2) 독산동 공장 & 소재 스토리 ── */
+/* ── 2) STORDY 브랜드 필름 (스마트스토어 'STORDY 스토리' 영상) ── */
+.film-card {
+  margin: 0; padding: 13px 13px 17px;
+  border-radius: 22px;
+  background: radial-gradient(120% 85% at 50% 0%, #2b251e 0%, #18140f 56%, #0e0b09 100%);
+  border: 1px solid rgba(255, 246, 230, .10);
+  box-shadow: 0 16px 36px rgba(25, 18, 10, .30), inset 0 1px 0 rgba(255, 246, 230, .08);
+}
+.film-player {
+  width: 100%; max-width: 330px; margin: 0 auto;
+  border-radius: 14px; overflow: hidden; background: #000;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 246, 230, .10);
+}
+.film-video {
+  display: block; width: 100%; height: auto; aspect-ratio: 9 / 16;
+  background: #000; object-fit: cover;
+}
+.film-cap { display: block; margin-top: 14px; text-align: center; }
+.film-cap-eyebrow {
+  display: block; font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 10px; letter-spacing: .26em; color: #d2a866;
+}
+.film-cap-title {
+  display: block; margin-top: 6px; font-family: "Hahmlet", serif; font-weight: 600;
+  font-size: 16px; line-height: 1.4; color: #fbf8f2;
+}
+.film-cap-sub {
+  display: block; margin: 6px auto 0; max-width: 34ch;
+  font-size: 11.5px; line-height: 1.65; color: rgba(246, 242, 235, .66);
+}
+
+/* ── 3) 독산동 공장 & 소재 스토리 ── */
 .fact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 0 0 24px; }
 .fact {
   padding: 13px 13px 12px; border: 1px solid var(--h-line); border-radius: 14px;
@@ -1039,7 +1070,7 @@ h1 {
 .steps strong { display: block; margin-bottom: 2px; font-family: "Hahmlet", serif; font-weight: 600; font-size: 14px; color: var(--h-ink); }
 .steps span { font-size: 12px; line-height: 1.55; color: var(--h-soft); }
 
-/* ── 3) 가격 · 사이즈 · 세탁 ── */
+/* ── 4) 가격 · 사이즈 · 세탁 ── */
 .price-card {
   display: flex; flex-direction: column; gap: 12px;
   margin: 0 0 26px; padding: 17px 15px 14px;
@@ -1184,7 +1215,8 @@ body.has-dock .toast { bottom: calc(102px + env(safe-area-inset-bottom)); }
 
 /* ── 넓은 화면: 브랜드관 레이아웃 ── */
 @media (min-width: 840px) {
-  .hall-nav-inner { justify-content: center; }
+  .hall-nav-inner { justify-content: center; gap: 6px; padding: 0 12px; }
+  .hall-chip { padding: 0 12px; }
   .hall-inner { max-width: 760px; padding: 0 30px; }
   .hall-intro { padding: 58px 0 6px; }
   .hall-intro h2 { font-size: 32px; }
@@ -1196,6 +1228,10 @@ body.has-dock .toast { bottom: calc(102px + env(safe-area-inset-bottom)); }
   }
   .look-shot { flex: none; }
   .detail-grid { gap: 18px 14px; }
+  .film-card { display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: center; gap: 28px; padding: 16px; }
+  .film-player { max-width: 300px; }
+  .film-cap { margin-top: 0; text-align: left; }
+  .film-cap-sub { margin-left: 0; }
   .fact-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .care-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1209,6 +1245,7 @@ body.has-dock .toast { bottom: calc(102px + env(safe-area-inset-bottom)); }
   <div class="hall-nav-inner">
     <a class="hall-chip is-active" href="#atelier">이니셜 미리보기</a>
     <a class="hall-chip" href="#lookbook">화보</a>
+    <a class="hall-chip" href="#film">필름</a>
     <a class="hall-chip" href="#story">공장 스토리</a>
     <a class="hall-chip" href="#size">사이즈·가격</a>
   </div>
@@ -1482,7 +1519,29 @@ body.has-dock .toast { bottom: calc(102px + env(safe-area-inset-bottom)); }
       </div>
     </section>
 
-    <!-- ② 독산동 공장 & 소재 스토리 -->
+    <!-- ② STORDY 브랜드 필름 (스마트스토어 'STORDY 스토리' 영상) -->
+    <section class="hall-sec" id="film" aria-labelledby="filmTitle">
+      <header class="sec-head">
+        <span class="sec-eyebrow">STORDY FILM · BRAND FILM</span>
+        <h2 id="filmTitle">세상에 하나밖에 없는,<br>나만의 니트</h2>
+        <p class="sec-lede">스마트스토어 ‘STORDY 스토리’에 올라가 있는 브랜드 필름입니다. 지문처럼, 낡은 일기장처럼 오래 남는 이야기를 담았습니다.</p>
+      </header>
+      <figure class="film-card">
+        <div class="film-player">
+          <video id="hallFilm" class="film-video" controls playsinline muted loop preload="metadata" poster="assets/hall/stordy_film_poster.jpg" width="720" height="1280" aria-label="STORDY 브랜드 필름 — 세상에 하나밖에 없는 나만의 니트, 31초">
+            <source src="assets/hall/stordy_film.mp4" type="video/mp4">
+            브라우저가 동영상을 지원하지 않으면 <a href="assets/hall/stordy_film.mp4">여기에서 영상</a>을 볼 수 있습니다.
+          </video>
+        </div>
+        <figcaption class="film-cap">
+          <span class="film-cap-eyebrow">STORDY BRAND FILM · 00:31</span>
+          <span class="film-cap-title">세상에 하나밖에 없는 나만의 니트</span>
+          <span class="film-cap-sub">스마트스토어 ‘STORDY 스토리’와 같은 영상 · 기본은 무음으로 재생되며, 소리와 전체화면은 플레이어 버튼으로 바꿀 수 있어요.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ③ 독산동 공장 & 소재 스토리 -->
     <section class="hall-sec" id="story" aria-labelledby="storyTitle">
       <header class="sec-head">
         <span class="sec-eyebrow">THE FACTORY · SEOUL DOKSAN-DONG</span>
@@ -1538,7 +1597,7 @@ body.has-dock .toast { bottom: calc(102px + env(safe-area-inset-bottom)); }
       </ol>
     </section>
 
-    <!-- ③ 가격 · 4사이즈 실측표 & 세탁 안내 -->
+    <!-- ④ 가격 · 4사이즈 실측표 & 세탁 안내 -->
     <section class="hall-sec" id="size" aria-labelledby="sizeTitle">
       <header class="sec-head">
         <span class="sec-eyebrow">SIZE · PRICE · CARE</span>
@@ -2431,9 +2490,44 @@ body.has-dock .toast { bottom: calc(102px + env(safe-area-inset-bottom)); }
     });
   });
 
+  /* ── 브랜드 필름: 화면에 들어오면 무음 재생, 벗어나면 일시정지 ── */
+  var hallFilm = document.getElementById("hallFilm");
+  if (hallFilm) {
+    var filmUserPaused = false;
+    var filmAutoPaused = false;
+    var filmReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    hallFilm.addEventListener("play", function () { filmUserPaused = false; });
+    hallFilm.addEventListener("pause", function () {
+      if (filmAutoPaused) { filmAutoPaused = false; return; }
+      filmUserPaused = true;
+    });
+    var playFilm = function () {
+      if (filmUserPaused || !hallFilm.muted) return;
+      if (hallFilm.preload !== "auto") hallFilm.preload = "auto";
+      var pr = hallFilm.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    };
+    var pauseFilm = function () {
+      if (hallFilm.paused) return;
+      filmAutoPaused = true;
+      hallFilm.pause();
+    };
+    if ("IntersectionObserver" in window && !filmReduce) {
+      var filmIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.55) playFilm();
+          else if (!entry.isIntersecting || entry.intersectionRatio <= 0.12) pauseFilm();
+        });
+      }, { threshold: [0, 0.12, 0.55] });
+      filmIO.observe(hallFilm);
+    }
+  }
+
   /* ── 상단 칩 현재 섹션 표시 + 하단 플로팅 주문 바 ── */
   var navBar = document.getElementById("hallNav");
   var navH = navBar ? navBar.offsetHeight : 46;
+  var navScroller = navBar ? navBar.querySelector(".hall-nav-inner") : null;
+  var shownChip = null;
   var navSections = navChips.map(function (chip) {
     var href = chip.getAttribute("href") || "";
     return { chip: chip, el: document.getElementById(href.slice(1)) };
@@ -2464,6 +2558,14 @@ body.has-dock .toast { bottom: calc(102px + env(safe-area-inset-bottom)); }
       if (on) navSections[j].chip.setAttribute("aria-current", "true");
       else navSections[j].chip.removeAttribute("aria-current");
     }
+    /* 좁은 화면에서 현재 섹션 칩이 잘려 보이면 칩 줄을 가로로 밀어 보여 준다 */
+    if (active && active !== shownChip && navScroller) {
+      var cr = active.chip.getBoundingClientRect();
+      var nr = navScroller.getBoundingClientRect();
+      if (cr.left < nr.left + 8) navScroller.scrollLeft += cr.left - nr.left - 8;
+      else if (cr.right > nr.right - 8) navScroller.scrollLeft += cr.right - nr.right + 8;
+    }
+    shownChip = active;
   }
   function requestScrollUI() {
     if (scrollTicking) return;
