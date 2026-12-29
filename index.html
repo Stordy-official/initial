@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1C1510">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+<title>STORDY 스톨디 · 이니셜 미리보기</title>
+<meta name="description" content="STORDY(스톨디) 가디건 소매에 새길 이니셜을 컬러와 폰트별로 바로 확인해 보세요. 마음에 든 옵션은 복사해서 스마트스토어 주문에 그대로 사용할 수 있어요.">
+<!-- 공유 미리보기(OG) — GitHub Pages 라이브 주소의 절대 URL -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stordy-official.github.io/initial/" />
+<meta property="og:site_name" content="STORDY">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="STORDY 스톨디 · 이니셜 미리보기">
+<meta property="og:description" content="가디건 컬러와 이니셜 폰트를 고르면 소매에 놓인 인타샤 이니셜을 바로 확인할 수 있어요. 마음에 드는 옵션은 복사해 스마트스토어 주문에 그대로 사용하세요.">
+<meta property="og:image" content="https://stordy-official.github.io/initial/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="STORDY 가디건 소매에 인타샤로 새긴 이니셜 Kim.d.y 미리보기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="STORDY 스톨디 · 이니셜 미리보기">
+<meta name="twitter:description" content="가디건 컬러와 이니셜 폰트를 고르면 소매에 놓인 인타샤 이니셜을 바로 확인할 수 있어요.">
+<meta name="twitter:image" content="https://stordy-official.github.io/initial/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1510'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' fill='%23F3ECE0' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+/*
+  A look of its own — 이 페이지가 될 수 있는 세 가지:
+  1. 한밤의 쇼윈도우: 검은 유리와 차가운 스포트라이트, 은빛 세리프 타이포그래피.
+  2. 원사 창고의 마닐라 태그: 크라프트지·테라코타 스탬프·거친 원단 라벨.
+  3. 독산동 니트 아틀리에의 작업대 (선택): 깊은 월넛 원목 작업대 위에 놓인
+     오트밀빛 패턴지와 황동 실패, 그리고 살아 있는 소매 스와치.
+
+  선택한 룩 — '니트 아틀리에':
+  · 바탕(ground): 월넛 원목 #1C1510 (어두운 모드에서는 #110C08, 불을 낮춘 같은 작업대)
+  · 그 위에: 오트밀 패턴지 #F3ECE0, 잉크 #241E18, 황동 #A67C3D
+  · 레이아웃: 소매 스와치가 화면을 가득 채우고, 패턴지 시트가 스와치 위로
+    살짝 겹쳐 올라와(모바일은 아래에서, 와이드 화면은 오른쪽에서) 컨트롤을 담는다.
+  · 디스플레이 서체 Hahmlet / Bodoni Moda, 읽기 서체 Pretendard.
+  · 이니셜 폰트 5종은 외부 통신 없이 쓰도록 이 폴더의 fonts/ 에 함께 넣은 서체
+    (System · Segment print · Perpetua titling Mt · Magneto · High tower text)를
+    @font-face로 불러 쓴다.
+*/
+
+/* ── 이니셜 5종 폰트 (오프라인 번들, SIL Open Font License) ── */
+@font-face {
+  font-family: "System";
+  src: url("fonts/system-inter-600.woff") format("woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Segment print";
+  src: url("fonts/segment-print-allerta-stencil-400.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Perpetua titling Mt";
+  src: url("fonts/perpetua-titling-cinzel-600.woff") format("woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Magneto";
+  src: url("fonts/magneto-playball-400.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "High tower text";
+  src: url("fonts/high-tower-eb-garamond-500.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --wood: #1C1510;
+  --wood-deep: #120C08;
+  --paper: #F3ECE0;
+  --paper-raise: rgba(255, 255, 255, .34);
+  --ink: #241E18;
+  --ink-soft: #5B5044;
+  --line: rgba(36, 30, 24, .18);
+  --brass: #A67C3D;
+  --brass-soft: rgba(166, 124, 61, .24);
+  --preview-font: "Bodoni Moda", "Hahmlet", serif;
+  --preview-weight: 500;
+  --preview-spacing: .03em;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --wood: #110C08;
+    --wood-deep: #0B0705;
+    --paper: #E9DFCE;
+    --ink: #1F1914;
+    --ink-soft: #564B3F;
+    --line: rgba(31, 25, 20, .22);
+    --brass: #9A7236;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--wood);
+  color: var(--ink);
+  font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  overscroll-behavior: none;
+}
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+.atelier {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--wood);
+}
+
+/* ───────────── 소매 스와치 (stage) ───────────── */
+.stage {
+  position: relative;
+  flex: 0 0 auto;
+  height: clamp(258px, 43dvh, 460px);
+  min-height: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 18%, #392A1E 0%, #1B130D 58%, var(--wood-deep) 100%);
+  z-index: 1;
+}
+.frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+/* 인타샤 V자 코 렌더 캔버스 */
+.sleeve-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 종이 행택 — 지금 보고 있는 가디건 컬러 */
+.hangtag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 12px 8px 20px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, .38), inset 0 0 0 1px rgba(36, 30, 24, .08);
+  transform: rotate(-2.4deg);
+  pointer-events: none;
+}
+.hangtag::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  border: 1.5px solid var(--brass);
+  background: var(--wood-deep);
+}
+.hangtag-brand {
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 11px;
+  letter-spacing: .30em;
+  line-height: 1.2;
+}
+.hangtag-color {
+  font-size: 9px;
+  letter-spacing: .16em;
+  color: var(--ink-soft);
+  line-height: 1.2;
+}
+
+/* ───────────── 패턴지 시트 (sheet) ───────────── */
+.sheet {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: -22px;
+  border-radius: 26px 26px 0 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(36, 30, 24, .28) transparent;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(70, 48, 24, .05) .6px, transparent .7px),
+    radial-gradient(rgba(70, 48, 24, .04) .5px, transparent .6px),
+    linear-gradient(180deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 200px);
+  background-size: 6px 6px, 11px 11px, 100% 100%;
+  background-position: 0 0, 4px 5px, 0 0;
+  box-shadow: 0 -14px 36px rgba(0, 0, 0, .48), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+.sheet-inner {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 22px 20px calc(32px + env(safe-area-inset-bottom));
+}
+.sheet-inner::before {
+  content: "";
+  display: block;
+  height: 1px;
+  margin: 4px 8px 20px;
+  background-image: linear-gradient(90deg, var(--line) 55%, transparent 55%);
+  background-size: 9px 1px;
+}
+
+.masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.logo {
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: .32em;
+  line-height: 1;
+  color: var(--ink);
+}
+.motto {
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-style: italic;
+  font-size: 12.5px;
+  letter-spacing: .04em;
+  color: var(--ink-soft);
+}
+h1 {
+  margin: 0 0 7px;
+  font-family: "Hahmlet", serif;
+  font-weight: 600;
+  font-size: 25px;
+  line-height: 1.28;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.lede {
+  margin: 0 0 24px;
+  max-width: 42ch;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.group { margin-bottom: 24px; }
+.group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 11px;
+}
+.group-head h2 {
+  margin: 0;
+  font-family: "Hahmlet", serif;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: .01em;
+  color: var(--ink);
+}
+.hint {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+/* 가디건 컬러 — 원단 스와치 */
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.swatch-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  min-height: 44px;
+  text-align: center;
+}
+.fabric {
+  display: block;
+  width: 100%;
+  height: 66px;
+  border-radius: 10px;
+  background-size: 310%;
+  background-position: 50% 60%;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .10), 0 1px 2px rgba(0, 0, 0, .18);
+  transition: transform .14s ease, box-shadow .14s ease;
+}
+.fabric--melange { background-image: url("sleeve_melange.jpg"); }
+.fabric--navy { background-image: url("sleeve_navy.jpg"); }
+.fabric--yellow { background-image: url("sleeve_yellow.jpg"); }
+.swatch-btn:active .fabric { transform: scale(.975); }
+.swatch-btn[aria-checked="true"] .fabric {
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 4px var(--brass),
+    inset 0 0 0 1px rgba(0, 0, 0, .10),
+    0 4px 10px rgba(50, 32, 14, .18);
+  transform: translateY(-1px);
+}
+.opt-label {
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+.swatch-btn[aria-checked="true"] .opt-label {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* 이니셜 입력 */
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-raise);
+  box-shadow: inset 0 1px 2px rgba(40, 26, 12, .07);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.field:focus-within {
+  border-color: var(--brass);
+  box-shadow: 0 0 0 3px var(--brass-soft), inset 0 1px 2px rgba(40, 26, 12, .05);
+}
+.field input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 56px;
+  padding: 2px 0 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  color: var(--ink);
+  caret-color: var(--brass);
+  font-family: var(--preview-font);
+  font-weight: var(--preview-weight);
+  letter-spacing: var(--preview-spacing);
+  font-size: 25px;
+  line-height: 1.1;
+}
+.field input::placeholder { color: var(--ink-soft); opacity: .55; }
+.counter {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 11px;
+}
+.preset-label { font-size: 12px; color: var(--ink-soft); margin-right: 1px; }
+.preset {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .24);
+  color: var(--ink);
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 14px;
+  letter-spacing: .06em;
+  cursor: pointer;
+  transition: transform .12s ease, background .12s ease;
+}
+.preset:active { transform: scale(.96); background: rgba(255, 255, 255, .55); }
+.field-note {
+  margin: 9px 2px 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* 폰트 — 스펙시멘 카드 */
+.fonts { display: flex; flex-direction: column; gap: 8px; }
+.font-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 9px 12px 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .20);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .14s ease, background .14s ease, box-shadow .14s ease, transform .12s ease;
+}
+.font-card:active { transform: scale(.992); }
+.font-card[aria-checked="true"] {
+  border-color: transparent;
+  background: rgba(255, 255, 255, .58);
+  box-shadow: inset 0 0 0 1.5px var(--ink), 0 3px 10px rgba(50, 32, 14, .10);
+}
+.specimen {
+  flex: 1 1 132px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 22px;
+  line-height: 1.15;
+  color: var(--ink);
+  padding-bottom: 2px;
+}
+.specimen.is-empty { opacity: .35; }
+.spec-system { font-family: "System", sans-serif; font-weight: 600; letter-spacing: .04em; }
+.spec-segment { font-family: "Segment print", sans-serif; font-weight: 400; letter-spacing: .04em; font-size: 23px; }
+.spec-perpetua { font-family: "Perpetua titling Mt", serif; font-weight: 600; letter-spacing: .05em; }
+.spec-magneto { font-family: "Magneto", cursive; font-weight: 400; letter-spacing: .01em; font-size: 25px; }
+.spec-hightower { font-family: "High tower text", serif; font-weight: 500; letter-spacing: .02em; }
+.font-meta {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 118px;
+}
+.font-meta strong {
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.font-meta small {
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: var(--ink-soft);
+  letter-spacing: .01em;
+}
+.radio {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-soft);
+  background: transparent;
+  transition: border-color .14s ease, background .14s ease;
+}
+.font-card[aria-checked="true"] .radio {
+  border-color: var(--brass);
+  background: radial-gradient(circle at 50% 50%, var(--brass) 0 4.5px, transparent 5px);
+}
+
+/* ───────────── 주문 액션 (컨트롤 아래) ───────────── */
+.actions {
+  margin-top: 26px;
+  padding: 16px 16px 15px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .44), rgba(255, 255, 255, .14));
+  box-shadow: 0 2px 10px rgba(50, 32, 14, .06), inset 0 1px 0 rgba(255, 255, 255, .4);
+}
+.order-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px 12px;
+  margin-bottom: 13px;
+  border-bottom: 1px dashed var(--line);
+}
+.order-summary-label {
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  color: var(--ink-soft);
+}
+.order-summary-value {
+  min-width: 0;
+  font-family: "Hahmlet", serif;
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.4;
+  text-align: right;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  font-family: "Hahmlet", serif;
+  font-weight: 600;
+  font-size: 15.5px;
+  letter-spacing: .01em;
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .12s ease, background .14s ease, border-color .14s ease, color .14s ease, box-shadow .14s ease;
+}
+.btn:active { transform: scale(.985); }
+.btn svg { flex: 0 0 auto; width: 18px; height: 18px; }
+.btn-copy {
+  border: 1.5px solid var(--ink);
+  background: rgba(255, 255, 255, .48);
+  color: var(--ink);
+}
+.btn-copy:hover { background: rgba(255, 255, 255, .72); }
+.btn-copy.is-copied {
+  border-color: var(--brass);
+  color: var(--brass);
+}
+.btn-order {
+  margin-top: 10px;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 6px 16px rgba(36, 30, 24, .22);
+}
+.btn-order:hover { background: #332A21; }
+.btn-order svg { width: 17px; height: 17px; }
+.actions-note {
+  margin: 12px 4px 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* 토스트 */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  z-index: 50;
+  max-width: min(360px, calc(100vw - 28px));
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(166, 124, 61, .55);
+  background: rgba(22, 16, 11, .95);
+  color: #F6EFE3;
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .36);
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease;
+}
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* 안내 */
+.note {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.68;
+}
+.note p { margin: 0; }
+.note .fine {
+  margin-top: 7px;
+  font-size: 11.5px;
+  opacity: .88;
+}
+
+/* ───────────── 와이드 화면: 작업대 위 스와치 + 오른쪽 패턴지 ───────────── */
+@media (min-width: 840px), (orientation: landscape) and (max-height: 560px) {
+  .atelier {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
+    height: 100vh;
+    height: 100dvh;
+  }
+  .stage { height: 100vh; height: 100dvh; }
+  .sheet {
+    margin-top: 0;
+    margin-left: -30px;
+    border-radius: 30px 0 0 30px;
+    height: 100vh;
+    height: 100dvh;
+    box-shadow: -14px 0 36px rgba(0, 0, 0, .48), inset 1px 0 0 rgba(255, 255, 255, .5);
+  }
+  .sheet-inner {
+    max-width: 580px;
+    padding: 38px 34px calc(40px + env(safe-area-inset-bottom));
+  }
+  .sheet-inner::before { margin-bottom: 24px; }
+  h1 { font-size: 30px; }
+  .fabric { height: 72px; }
+}
+@media (min-width: 840px) {
+  /* 와이드 화면에서는 토스트를 오른쪽 패턴지 시트 가운데에 띄운다 */
+  .toast { left: 77%; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .sheet-inner { padding: 18px 22px calc(24px + env(safe-area-inset-bottom)); }
+  .sheet-inner::before { margin-bottom: 12px; }
+  .masthead { margin-bottom: 10px; }
+  h1 { font-size: 22px; }
+  .lede { margin-bottom: 14px; }
+  .group { margin-bottom: 16px; }
+  .fabric { height: 48px; }
+  .font-card { min-height: 50px; padding-top: 6px; padding-bottom: 6px; }
+  .field input { height: 50px; }
+}
+@media (max-height: 700px) {
+  .hangtag { top: 10px; left: 10px; padding: 5px 9px 5px 17px; }
+  .hangtag-brand { font-size: 9.5px; letter-spacing: .26em; }
+  .hangtag-color { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<main class="atelier">
+  <section class="stage" id="stage" aria-label="소매 이니셜 미리보기">
+    <div class="frame" id="frame">
+      <img id="sleeveImg" src="sleeve_melange.jpg" alt="STORDY 가디건 멜란지 그레이 소매" draggable="false">
+      <canvas class="sleeve-canvas" id="sleeveCanvas" aria-hidden="true"></canvas>
+    </div>
+    <div class="hangtag" aria-live="polite">
+      <span class="hangtag-brand">STORDY</span>
+      <span class="hangtag-color" id="hangtagColor">MELANGE GREY</span>
+    </div>
+  </section>
+
+  <section class="sheet" id="sheet" aria-label="이니셜 옵션">
+    <div class="sheet-inner">
+      <header class="masthead">
+        <span class="logo">STORDY</span>
+        <span class="motto">Wear Your Story</span>
+      </header>
+      <h1>소매 이니셜 아틀리에</h1>
+      <p class="lede">가디건 컬러와 이니셜 문구, 폰트를 고르면 소매 고무단 바로 위에 놓인 이니셜을 바로 확인할 수 있어요.</p>
+
+      <section class="group" aria-labelledby="h-color">
+        <div class="group-head"><h2 id="h-color">가디건 컬러</h2><span class="hint" id="colorHint">멜란지 그레이</span></div>
+        <div class="swatches" role="radiogroup" aria-label="가디건 컬러">
+          <button type="button" class="swatch-btn" role="radio" data-color="melange" aria-checked="true">
+            <span class="fabric fabric--melange" aria-hidden="true"></span>
+            <span class="opt-label">멜란지 그레이</span>
+          </button>
+          <button type="button" class="swatch-btn" role="radio" data-color="navy" aria-checked="false">
+            <span class="fabric fabric--navy" aria-hidden="true"></span>
+            <span class="opt-label">다크 네이비</span>
+          </button>
+          <button type="button" class="swatch-btn" role="radio" data-color="yellow" aria-checked="false">
+            <span class="fabric fabric--yellow" aria-hidden="true"></span>
+            <span class="opt-label">옐로우</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="h-initials">
+        <div class="group-head"><h2 id="h-initials">이니셜</h2><span class="hint" id="countHint">5 / 8</span></div>
+        <div class="field">
+          <input id="initialsInput" type="text" inputmode="text" maxlength="8" value="Kim.d.y"
+            autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+            aria-label="이니셜 입력 — 영문 대·소문자, 마침표, 공백, 숫자 최대 8자" placeholder="Kim.d.y">
+          <span class="counter" id="counter" aria-hidden="true">7 / 8</span>
+        </div>
+        <p class="field-note">입력한 대·소문자와 마침표(.), 공백, 숫자가 그대로 인타샤로 새겨져요. 예: Kim.d.y</p>
+        <div class="presets" aria-label="자주 쓰는 이니셜">
+          <span class="preset-label">예시</span>
+          <button type="button" class="preset" data-text="Kim.d.y">Kim.d.y</button>
+          <button type="button" class="preset" data-text="K.D.Y">K.D.Y</button>
+          <button type="button" class="preset" data-text="STORDY">STORDY</button>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="h-font">
+        <div class="group-head"><h2 id="h-font">폰트</h2><span class="hint" id="fontHint">Magneto</span></div>
+        <div class="fonts" role="radiogroup" aria-label="이니셜 폰트">
+          <button type="button" class="font-card" role="radio" data-font="system" aria-checked="false">
+            <span class="specimen spec-system">Kim.d.y</span>
+            <span class="font-meta"><strong>System</strong><small>깔끔한 기본 산세리프</small></span>
+            <span class="radio" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="font-card" role="radio" data-font="segment" aria-checked="false">
+            <span class="specimen spec-segment">Kim.d.y</span>
+            <span class="font-meta"><strong>Segment print</strong><small>모던 프린트 스텐실</small></span>
+            <span class="radio" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="font-card" role="radio" data-font="perpetua" aria-checked="false">
+            <span class="specimen spec-perpetua">Kim.d.y</span>
+            <span class="font-meta"><strong>Perpetua titling Mt</strong><small>클래식 로만 세리프 타이틀</small></span>
+            <span class="radio" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="font-card" role="radio" data-font="magneto" aria-checked="true">
+            <span class="specimen spec-magneto">Kim.d.y</span>
+            <span class="font-meta"><strong>Magneto</strong><small>레트로 볼드 스크립트</small></span>
+            <span class="radio" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="font-card" role="radio" data-font="hightower" aria-checked="false">
+            <span class="specimen spec-hightower">Kim.d.y</span>
+            <span class="font-meta"><strong>High tower text</strong><small>우아한 올드스타일 세리프</small></span>
+            <span class="radio" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="actions" aria-labelledby="h-order">
+        <div class="order-summary">
+          <span class="order-summary-label" id="h-order">내 옵션</span>
+          <strong class="order-summary-value" id="orderSummary">멜란지 그레이 · Magneto · Kim.d.y</strong>
+        </div>
+        <button type="button" class="btn btn-copy" id="copyBtn" aria-describedby="actionsNote">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          <span>내가 만든 옵션 복사하기</span>
+        </button>
+        <a class="btn btn-order" id="orderCta" href="https://smartstore.naver.com/stordy/products/13973543263" target="_blank" rel="noopener noreferrer">
+          <span>스톨디 스마트스토어에서 주문하기</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+        <p class="actions-note" id="actionsNote">스마트스토어에서 컬러·사이즈를 고른 뒤 ‘이니셜 문구’ 칸에 같은 이니셜을 적어 주세요.</p>
+      </section>
+
+      <footer class="note">
+        <p>※ 실제 제품은 인타샤 편직 특성상 니트 코에 맞춘 미세한 계단 질감이 자연스럽게 표현됩니다.</p>
+        <p class="fine">실 색상은 가디건 컬러에 맞는 시그니처 원사로 자동 배정됩니다 — 멜란지 그레이: 모카 브라운 · 다크 네이비: 웜 베이지 · 옐로우: 크림 아이보리. 이니셜 크기는 소매에 어울리는 작은 비율로 고정됩니다.</p>
+        <p class="fine">미리보기의 색감은 화면 설정과 조명에 따라 실제 원사와 조금 다를 수 있습니다.</p>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var REF = { w: 896, h: 1119 };
+
+  /* ── 가디건 3컬러 + 컬러별 시그니처 실 색(고정) ── */
+  var COLORS = {
+    melange: { name: "멜란지 그레이", en: "MELANGE GREY", img: "sleeve_melange.jpg",
+               alt: "STORDY 가디건 멜란지 그레이 소매",
+               thread: { name: "모카 브라운", hex: "#6B503E" }, focus: .70 },
+    navy:    { name: "다크 네이비",   en: "DARK NAVY",    img: "sleeve_navy.jpg",
+               alt: "STORDY 가디건 다크 네이비 소매",
+               thread: { name: "웜 베이지", hex: "#C4A57B" }, focus: .70 },
+    yellow:  { name: "옐로우",       en: "YELLOW",       img: "sleeve_yellow.jpg",
+               alt: "STORDY 가디건 옐로우 소매",
+               thread: { name: "크림 아이보리", hex: "#F3EEE2" }, focus: .70 }
+  };
+
+  /* stroke: 얇은 획이 코 격자에서 끊기지 않도록 보강하는 최소 획 두께(em 대비)
+     vsquash: 세로만 줄이는 비율 — 실물 니트 이니셜처럼 납작한 비율 (가로는 그대로, 세로만 축소) */
+  var FONTS = {
+    system:    { name: "System", family: '"System", sans-serif',
+                 weight: 600, spacing: ".04em", scale: .747, vsquash: .866, base: 170, stroke: .008, th1: .42, th2: .25, grow: 2 },
+    segment:   { name: "Segment print", family: '"Segment print", sans-serif',
+                 weight: 400, spacing: ".045em", scale: .780, vsquash: .79, base: 170, stroke: .010, th1: .42, th2: .25, grow: 2 },
+    perpetua:  { name: "Perpetua titling Mt", family: '"Perpetua titling Mt", serif',
+                 weight: 600, spacing: ".05em", scale: .737, vsquash: .895, base: 170, stroke: .010, th1: .42, th2: .25, grow: 2 },
+    magneto:   { name: "Magneto", family: '"Magneto", cursive',
+                 weight: 400, spacing: ".04em", scale: .918, vsquash: .75, base: 170, stroke: .008, th1: .42, th2: .26, grow: 2 },
+    hightower: { name: "High tower text", family: '"High tower text", serif',
+                 weight: 500, spacing: ".02em", scale: .91, vsquash: .72, base: 170, stroke: .008, th1: .40, th2: .24, grow: 2 }
+  };
+  /* 이니셜 크기는 '작게' 비율 하나로 고정 */
+  var SIZE_MULT = 0.78;
+
+  /* 인타샤 자리 — 소매 고무단 바로 위 중앙 */
+  var RIB_TOP = 688;    /* 고무단 시작 y (REF 기준) */
+  var GAP = 32;         /* 이니셜 잉크 하단과 고무단 사이 여백 */
+  var MAXW = 392;       /* 소매 폭을 넘지 않는 최대 글자 폭 (실물 비율: 소매 폭의 약 80%) */
+
+  /* 12게이지 메리야스 코 격자 (REF px) */
+  var GW = 9.55;        /* 코 폭(게이지) */
+  var GH = 6.95;        /* 단 높이 */
+
+  /* 밝기 레벨(명암맵 → 코 밝기) */
+  var LVL_MIN = 0.68, LVL_MAX = 1.32;
+
+  /* 공개 페이지는 방문할 때마다 늘 같은 첫인상(멜란지 그레이 · Magneto · Kim.d.y)으로 시작한다.
+     같은 탭에서 새로고침하는 동안에만 작성 중이던 이니셜을 sessionStorage로 이어 준다. */
+  var KEYS = {
+    text: "stordy_initials_text"
+  };
+  /* 예전 미니앱이 localStorage에 남겨 둔 선택값 정리 */
+  try {
+    localStorage.removeItem("stordy_initials_garment");
+    localStorage.removeItem("stordy_initials_font");
+    localStorage.removeItem("stordy_initials_text");
+    localStorage.removeItem("stordy_initials_thread");
+    localStorage.removeItem("stordy_initials_size");
+  } catch (e) {}
+
+  function readSession(key) {
+    try { return sessionStorage.getItem(key); } catch (e) { return null; }
+  }
+  function saveSession(key, value) {
+    try { sessionStorage.setItem(key, value); } catch (e) {}
+  }
+  function cleanText(raw) {
+    return String(raw || "").replace(/[^A-Za-z .0-9]/g, "").slice(0, 8);
+  }
+
+  /* ── 색 유틸 ── */
+  function hexToRgb(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    return [n >> 16, (n >> 8) & 255, n & 255];
+  }
+  function scaleRgb(rgb, k) {
+    return [Math.min(255, rgb[0] * k), Math.min(255, rgb[1] * k), Math.min(255, rgb[2] * k)];
+  }
+  function mixRgb(a, b, t) {
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  }
+  function rgbStr(rgb) {
+    return "rgb(" + Math.round(rgb[0]) + "," + Math.round(rgb[1]) + "," + Math.round(rgb[2]) + ")";
+  }
+  function rgbaStr(rgb, a) {
+    return "rgba(" + Math.round(rgb[0]) + "," + Math.round(rgb[1]) + "," + Math.round(rgb[2]) + "," + a + ")";
+  }
+  var WHITE = [255, 252, 246];
+
+  var LEVELS = [0.68, 0.76, 0.84, 0.92, 1.00, 1.08, 1.16, 1.24, 1.32];
+  var N_LEVELS = LEVELS.length;
+
+  /* 실 색 하나로 밝기 레벨별 팔레트(가닥별 하이라이트·그늘·섬유색)를 만든다 */
+  function buildPalette(hex) {
+    var base = hexToRgb(hex);
+    var pals = [];
+    for (var i = 0; i < N_LEVELS; i++) {
+      var L = LEVELS[i];
+      var mid = scaleRgb(base, L);
+      pals.push({
+        shadow: "rgba(14,9,4," + (0.26 + 0.06 * (i / (N_LEVELS - 1))).toFixed(3) + ")",
+        apex: rgbaStr(scaleRgb(base, L * 0.30), 0.5),
+        rightBase: rgbStr(scaleRgb(mid, 0.90)),
+        rightDark: rgbaStr(scaleRgb(base, L * 0.50), 0.6),
+        rightLight: rgbaStr(mixRgb(mid, WHITE, 0.34), 0.7),
+        leftBase: rgbStr(scaleRgb(mid, 1.0)),
+        leftDark: rgbaStr(scaleRgb(base, L * 0.52), 0.58),
+        leftLight: rgbaStr(mixRgb(scaleRgb(mid, 1.05), WHITE, 0.42), 0.8),
+        fiberL: rgbaStr(mixRgb(mid, WHITE, 0.58), 0.5),
+        fiberD: rgbaStr(scaleRgb(base, L * 0.46), 0.45),
+        fuzz: rgbaStr(mixRgb(mid, WHITE, 0.5), 0.4)
+      });
+    }
+    return pals;
+  }
+
+  var PALETTES = {};
+  (function () {
+    for (var k in COLORS) {
+      if (Object.prototype.hasOwnProperty.call(COLORS, k)) {
+        PALETTES[k] = buildPalette(COLORS[k].thread.hex);
+      }
+    }
+  })();
+
+  /* ── 격자 위 소매 이미지 밝기(명암) 샘플러가 안 될 때를 위한 내장 명암맵(16×20) ── */
+  var FALLBACK_SHADE = {
+    melange: "OOL9;?A?@>@B=COOOON::@@?@??D>DOOOON=;@BA@@AD?FOOOOO@;?BBB?@C>GOOOOOD9@@A@@@C=HOOOOOB:@A@@?E=IOOOOOE;??@@?@D<JOOOOOF9>@B@AAF<KOOOOOI:<CCC=@E<LOOOOOK:<BBA;AF:LOOOOOM;<DA>9DD9MOOOOON><C>=;DB;NOOOOOO@:=<9=C9?OOOOOOOF79:;<?6GOOOOOOOH6:;;=?6JOOOOOOOI79;;=>4KOOOOOOOH878<=;5KOOONOOOH:76;=:5KOOONOOOL;46;:78KOONLMNOOMIJNMKKMNNM",
+    navy: "OOM54<D@@;?><OOOOON12<A=<;9><OOOOOO54>B?<:89;OOOOOO83<CA<557<OOOOOO<3?AC=;9<>OOOOOO<2@BA>:7@?OOOOOO?2>>@?;9;AOOOOOO@0<CEAA=>AOOOOOOD0:IGF<==DOOOOOOI1;IJH9;=EOOOOOOL2:LGC4B?GOOOOOON47LFA<E=LOOOOOOO;7DF>FG:OOOOOOOOC5<ADFD>OOOOOOOOE2?@CFA?OOOOOOOOF1>@EE>?OOOOOOOOE18=C@8@OOOOOOOOF013762@OOOOOOOOLEDEFEDKOOOOOOOOOOOOOOOOOOOO",
+    yellow: "HIH9;?A?@>@B=<HGIJJ::@@?@?@D=<HHJKK=;@BA@@AC>>IHJKK@;?BAB?@C=?IIJKKC9@@A@@@C<@JIJJKA:@A@@@?E;AJIJJJD;??@@?@D;BJIJKKE9>@B@AAE:CIIJKKG:=BCB=@D9DIIJJKH:<BBA;AE7DIIIJJI;<DA>9DD6EIIHIJI>=C?>;DA5FIHHIJI?:=<9=B88GHHHIJIC79:;;?5>HHHGHIID69;:<?4AHHGGHHHE79:;==3BHGFFGGGC778;=;3BGFFEFFFC76;=93BFFEDEEED8348753BEEDCDDEFD@ADDBACDDD"
+  };
+
+  /* ── 상태 (방문 시 기본값: 멜란지 그레이 · Magneto · Kim.d.y) ── */
+  var state = { color: "melange", text: "Kim.d.y", font: "magneto" };
+  var savedText = readSession(KEYS.text);
+  if (savedText !== null && savedText !== undefined) state.text = cleanText(savedText);
+
+  var stage = document.getElementById("stage");
+  var frame = document.getElementById("frame");
+  var img = document.getElementById("sleeveImg");
+  var canvas = document.getElementById("sleeveCanvas");
+  var cctx = canvas.getContext("2d");
+  var input = document.getElementById("initialsInput");
+  var counter = document.getElementById("counter");
+  var countHint = document.getElementById("countHint");
+  var colorHint = document.getElementById("colorHint");
+  var fontHint = document.getElementById("fontHint");
+  var hangtagColor = document.getElementById("hangtagColor");
+  var orderSummary = document.getElementById("orderSummary");
+  var copyBtn = document.getElementById("copyBtn");
+  var toast = document.getElementById("toast");
+  var specimens = Array.prototype.slice.call(document.querySelectorAll(".specimen"));
+  var colorBtns = Array.prototype.slice.call(document.querySelectorAll("[data-color]"));
+  var fontBtns = Array.prototype.slice.call(document.querySelectorAll("[data-font]"));
+  var presetBtns = Array.prototype.slice.call(document.querySelectorAll("[data-text]"));
+
+  var frameScale = 1;
+
+  /* ── 배경 소매 이미지의 밝기 맵(명암) 만들기 ── */
+  var images = {};
+  var lightMaps = {};
+  var LIGHT_W = 224, LIGHT_H = 280;
+
+  function ensureImage(key) {
+    if (images[key]) return;
+    var im = new Image();
+    im.onload = function () { buildLightMap(key, im); };
+    im.onerror = function () { lightMaps[key] = null; };
+    im.src = COLORS[key].img;
+    images[key] = im;
+  }
+
+  function buildLightMap(key, im) {
+    try {
+      var c = document.createElement("canvas");
+      c.width = LIGHT_W;
+      c.height = LIGHT_H;
+      var x = c.getContext("2d");
+      try { x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high"; } catch (e) {}
+      x.drawImage(im, 0, 0, LIGHT_W, LIGHT_H);
+      var d = x.getImageData(0, 0, LIGHT_W, LIGHT_H).data;
+      var lum = new Float32Array(LIGHT_W * LIGHT_H);
+      for (var i = 0, p = 0; i < lum.length; i++, p += 4) {
+        lum[i] = 0.299 * d[p] + 0.587 * d[p + 1] + 0.114 * d[p + 2];
+      }
+      /* 이니셜이 놓이는 소매 중앙 밴드의 평균 밝기 기준으로 정규화 */
+      var sum = 0, n = 0;
+      var ry0 = Math.floor(LIGHT_H * 0.32), ry1 = Math.floor(LIGHT_H * 0.62);
+      var rx0 = Math.floor(LIGHT_W * 0.28), rx1 = Math.floor(LIGHT_W * 0.72);
+      for (var yy = ry0; yy < ry1; yy++) {
+        for (var xx = rx0; xx < rx1; xx++) { sum += lum[yy * LIGHT_W + xx]; n++; }
+      }
+      var mean = (n && sum) ? sum / n : 1;
+      var shade = new Float32Array(LIGHT_W * LIGHT_H);
+      for (var i2 = 0; i2 < lum.length; i2++) {
+        var rel = lum[i2] / mean;
+        var s = 1 + (rel - 1) * 1.5;   /* 주름·원통 명암을 살짝 강조 */
+        shade[i2] = Math.max(LVL_MIN, Math.min(LVL_MAX, s));
+      }
+      lightMaps[key] = { w: LIGHT_W, h: LIGHT_H, shade: shade };
+    } catch (e) {
+      lightMaps[key] = null;   /* 캔버스 판독이 막히면 내장 명암맵 사용 */
+    }
+    scheduleDraw();
+  }
+
+  function sampleShade(key, x, y) {
+    var m = lightMaps[key];
+    if (m && m.shade) {
+      var fx = x / REF.w * m.w - 0.5;
+      var fy = y / REF.h * m.h - 0.5;
+      var x0 = Math.floor(fx), y0 = Math.floor(fy);
+      var tx = fx - x0, ty = fy - y0;
+      var xa = Math.min(m.w - 1, Math.max(0, x0));
+      var xb = Math.min(m.w - 1, Math.max(0, x0 + 1));
+      var ya = Math.min(m.h - 1, Math.max(0, y0));
+      var yb = Math.min(m.h - 1, Math.max(0, y0 + 1));
+      var a = m.shade[ya * m.w + xa], b = m.shade[ya * m.w + xb];
+      var c2 = m.shade[yb * m.w + xa], d = m.shade[yb * m.w + xb];
+      return (a * (1 - tx) + b * tx) * (1 - ty) + (c2 * (1 - tx) + d * tx) * ty;
+    }
+    var fb = FALLBACK_SHADE[key];
+    if (fb) {
+      var fw = 16, fh = 20;
+      var gx = Math.min(fw - 1, Math.max(0, Math.floor(x / REF.w * fw)));
+      var gy = Math.min(fh - 1, Math.max(0, Math.floor(y / REF.h * fh)));
+      var code = fb.charCodeAt(gy * fw + gx) - 48;
+      if (isFinite(code) && code >= 0) return LVL_MIN + (code / 31) * (LVL_MAX - LVL_MIN);
+    }
+    return 1;
+  }
+
+  /* ── 글자 → 코 격자 마스크 ── */
+  var maskCanvas = document.createElement("canvas");
+  maskCanvas.width = REF.w;
+  maskCanvas.height = REF.h;
+  var mctx = maskCanvas.getContext("2d", { willReadFrequently: true });
+
+  function layoutText(f) {
+    var chars = state.text.split("");
+    var size = f.base * f.scale * SIZE_MULT;
+    var spEm = parseFloat(f.spacing) || 0;
+    var widths = [], spacing = 0, total = 0;
+    for (var it = 0; it < 4; it++) {
+      mctx.font = f.weight + " " + size + "px " + f.family;
+      widths = [];
+      total = 0;
+      for (var i = 0; i < chars.length; i++) {
+        var cw = mctx.measureText(chars[i]).width;
+        widths.push(cw);
+        total += cw;
+      }
+      spacing = size * spEm;
+      total += spacing * Math.max(0, chars.length - 1);
+      if (total <= MAXW || it === 3) break;
+      size *= (MAXW / total) * 0.998;
+    }
+    mctx.font = f.weight + " " + size + "px " + f.family;
+    var m = mctx.measureText(state.text);
+    var vs = f.vsquash || 1;
+    var ascent = m.actualBoundingBoxAscent;
+    var descent = m.actualBoundingBoxDescent;
+    if (!isFinite(ascent) || ascent <= 0) ascent = size * 0.70;
+    if (!isFinite(descent) || descent < 0) descent = 0;
+    ascent *= vs;
+    descent *= vs;
+    var inkBottom = RIB_TOP - GAP;
+    var baselineY = inkBottom - descent;
+    var cx = REF.w / 2;
+    return {
+      size: size, chars: chars, widths: widths, spacing: spacing, total: total, vs: vs,
+      startX: cx - total / 2, baselineY: baselineY, ascent: ascent, descent: descent
+    };
+  }
+
+  function paintMask(f, lay) {
+    mctx.setTransform(1, 0, 0, 1, 0, 0);
+    mctx.clearRect(0, 0, REF.w, REF.h);
+    mctx.setTransform(1, 0, 0, lay.vs, 0, 0);
+    mctx.font = f.weight + " " + lay.size + "px " + f.family;
+    mctx.textAlign = "left";
+    mctx.textBaseline = "alphabetic";
+    mctx.fillStyle = "#fff";
+    mctx.strokeStyle = "#fff";
+    mctx.lineJoin = "round";
+    mctx.lineCap = "round";
+    var sw = lay.size * (f.stroke || 0);
+    var baseY = lay.baselineY / lay.vs;
+    var x = lay.startX;
+    for (var k = 0; k < lay.chars.length; k++) {
+      var ch = lay.chars[k];
+      mctx.fillText(ch, x, baseY);
+      if (sw > 0.05) {
+        mctx.lineWidth = sw;
+        mctx.strokeText(ch, x, baseY);
+      }
+      x += lay.widths[k] + lay.spacing;
+    }
+    mctx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
+  function sampleGrid(lay, f) {
+    var padX = GW * 1.2, padY = GH * 1.2;
+    var left = Math.max(0, lay.startX - padX);
+    var right = Math.min(REF.w, lay.startX + lay.total + padX);
+    var top = Math.max(0, lay.baselineY - lay.ascent - padY);
+    var bottom = Math.min(REF.h, lay.baselineY + lay.descent + padY);
+    var i0 = Math.floor(left / GW), i1 = Math.floor(right / GW);
+    var j0 = Math.floor(top / GH), j1 = Math.floor(bottom / GH);
+    var cols = i1 - i0 + 1, rows = j1 - j0 + 1;
+    if (cols <= 0 || rows <= 0) return null;
+
+    var rx = Math.max(0, Math.floor(i0 * GW));
+    var ry = Math.max(0, Math.floor(j0 * GH));
+    var rx1 = Math.min(REF.w, Math.ceil((i1 + 1) * GW));
+    var ry1 = Math.min(REF.h, Math.ceil((j1 + 1) * GH));
+    var rw = rx1 - rx, rh = ry1 - ry;
+    if (rw <= 0 || rh <= 0) return null;
+    var data = mctx.getImageData(rx, ry, rw, rh).data;
+
+    /* 각 코 칸의 글자 덮임 비율(coverage) */
+    var cov = new Float32Array(cols * rows);
+    for (var j = 0; j < rows; j++) {
+      var cy0 = Math.max(ry, Math.round((j0 + j) * GH));
+      var cy1 = Math.min(ry1, Math.round((j0 + j + 1) * GH));
+      if (cy1 <= cy0) continue;
+      for (var i = 0; i < cols; i++) {
+        var cx0 = Math.max(rx, Math.round((i0 + i) * GW));
+        var cx1 = Math.min(rx1, Math.round((i0 + i + 1) * GW));
+        if (cx1 <= cx0) continue;
+        var sum = 0, n = 0;
+        for (var y = cy0; y < cy1; y++) {
+          var rowOff = (y - ry) * rw;
+          for (var x = cx0; x < cx1; x++) sum += data[(rowOff + (x - rx)) * 4 + 3];
+          n += cx1 - cx0;
+        }
+        cov[j * cols + i] = sum / (n * 255);
+      }
+    }
+
+    /* 이진화: 진한 칸은 확정, 옅은 칸은 이웃한 활성 칸에 붙여서 계단 가장자리 형성 */
+    var active = new Uint8Array(cols * rows);
+    var TH_STRONG = f.th1 || 0.34, TH_WEAK = f.th2 || 0.13, TH_KEEP = 0.55;
+    var GROW_N = (typeof f.grow === "number") ? f.grow : 6;
+    var k0;
+    for (k0 = 0; k0 < cov.length; k0++) if (cov[k0] >= TH_STRONG) active[k0] = 1;
+
+    for (var pass = 0; pass < GROW_N; pass++) {
+      var changed = false;
+      for (var j2 = 0; j2 < rows; j2++) {
+        for (var i2 = 0; i2 < cols; i2++) {
+          var idx = j2 * cols + i2;
+          if (active[idx] || cov[idx] < TH_WEAK) continue;
+          var hasN = false;
+          for (var dy = -1; dy <= 1 && !hasN; dy++) {
+            for (var dx = -1; dx <= 1; dx++) {
+              if (!dx && !dy) continue;
+              var ii = i2 + dx, jj = j2 + dy;
+              if (ii < 0 || jj < 0 || ii >= cols || jj >= rows) continue;
+              if (active[jj * cols + ii]) { hasN = true; break; }
+            }
+          }
+          if (hasN) { active[idx] = 1; changed = true; }
+        }
+      }
+      if (!changed) break;
+    }
+
+    /* 이웃 없는 한 점 티끌 제거 */
+    for (var j3 = 0; j3 < rows; j3++) {
+      for (var i3 = 0; i3 < cols; i3++) {
+        var id3 = j3 * cols + i3;
+        if (!active[id3] || cov[id3] >= TH_KEEP) continue;
+        var cnt = 0;
+        for (var dy3 = -1; dy3 <= 1; dy3++) {
+          for (var dx3 = -1; dx3 <= 1; dx3++) {
+            if (!dx3 && !dy3) continue;
+            var ii3 = i3 + dx3, jj3 = j3 + dy3;
+            if (ii3 < 0 || jj3 < 0 || ii3 >= cols || jj3 >= rows) continue;
+            if (active[jj3 * cols + ii3]) cnt++;
+          }
+        }
+        if (cnt === 0) active[id3] = 0;
+      }
+    }
+
+    return { i0: i0, j0: j0, cols: cols, rows: rows, active: active };
+  }
+
+  /* ── V자 니트 코 한 땀 ── */
+  function hash2(i, j) {
+    var n = (Math.imul(i, 374761393) + Math.imul(j, 668265263)) | 0;
+    n = Math.imul(n ^ (n >>> 13), 1274126177);
+    n ^= n >>> 16;
+    return (n >>> 0) / 4294967296;
+  }
+
+  function drawStitch(ctx, x0, y0, pal, r1, r2, r3) {
+    var w = GW, h = GH;
+    var cx = x0 + w * 0.5 + (r1 - 0.5) * w * 0.09;
+    var cy = y0 + h * 0.5 + (r2 - 0.5) * h * 0.10;
+
+    var topX = w * 0.40, topY = -h * 0.50;
+    var apexX = 0, apexY = h * 0.46;
+    var ctrlX = w * 0.24, ctrlY = h * 0.02;
+    var lw = w * 0.345;
+
+    function legPath(s) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * topX, cy + topY);
+      ctx.quadraticCurveTo(cx + s * ctrlX, cy + ctrlY, cx + apexX, cy + apexY);
+    }
+    function strokeLeg(s, color, dx, dy, width) {
+      ctx.save();
+      ctx.translate(dx, dy);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      legPath(s);
+      ctx.stroke();
+      ctx.restore();
+    }
+    function legPoint(s, t) {
+      var p0x = cx + s * topX, p0y = cy + topY;
+      var p1x = cx + s * ctrlX, p1y = cy + ctrlY;
+      var p2x = cx + apexX, p2y = cy + apexY;
+      var mt = 1 - t;
+      return [mt * mt * p0x + 2 * mt * t * p1x + t * t * p2x,
+              mt * mt * p0y + 2 * mt * t * p1y + t * t * p2y];
+    }
+
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    /* 1) 원단 위로 떨어지는 실 그림자 */
+    strokeLeg(1, pal.shadow, w * 0.06, h * 0.12, lw * 1.04);
+    strokeLeg(-1, pal.shadow, w * 0.06, h * 0.12, lw * 1.04);
+
+    /* 2) V 홈 안쪽 그늘 */
+    ctx.beginPath();
+    ctx.arc(cx, cy + apexY * 0.78, w * 0.15, 0, Math.PI * 2);
+    ctx.fillStyle = pal.apex;
+    ctx.fill();
+
+    /* 3) 오른쪽 가닥 (아래로 깔림) */
+    strokeLeg(1, pal.rightBase, 0, 0, lw * 0.94);
+    strokeLeg(1, pal.rightDark, -w * 0.030, h * 0.045, lw * 0.30);
+    strokeLeg(1, pal.rightLight, w * 0.040, -h * 0.055, lw * 0.30);
+
+    /* 4) 왼쪽 가닥 (위로 겹침) */
+    strokeLeg(-1, pal.leftBase, 0, 0, lw * 0.97);
+    strokeLeg(-1, pal.leftDark, w * 0.030, h * 0.045, lw * 0.30);
+    strokeLeg(-1, pal.leftLight, -w * 0.040, -h * 0.055, lw * 0.32);
+
+    /* 5) 미세한 울·캐시미어 섬유 결 */
+    var gi = Math.floor(x0 / w), gj = Math.floor(y0 / h);
+    for (var k = 0; k < 4; k++) {
+      var s = (k % 2) ? 1 : -1;
+      var rr1 = hash2(gi * 7 + k, gj * 13 + 1);
+      var rr2 = hash2(gi * 11 + k, gj * 5 + 3);
+      var t = 0.14 + 0.68 * rr1;
+      var pt = legPoint(s, t);
+      var pt2 = legPoint(s, Math.min(1, t + 0.16));
+      var tx = pt2[0] - pt[0], ty = pt2[1] - pt[1];
+      var len = Math.sqrt(tx * tx + ty * ty) || 1;
+      tx /= len; ty /= len;
+      var nx = -ty, ny = tx;
+      var off = (rr2 - 0.5) * lw * 0.62;
+      var ax = pt[0] + nx * off, ay = pt[1] + ny * off;
+      var fl = w * (0.16 + 0.18 * r3);
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(ax + tx * fl, ay + ty * fl);
+      ctx.strokeStyle = (rr2 > 0.45) ? pal.fiberL : pal.fiberD;
+      ctx.lineWidth = w * 0.062;
+      ctx.stroke();
+    }
+
+    /* 6) 윗단에 잠기는 보풀 실가닥 */
+    for (var k2 = 0; k2 < 2; k2++) {
+      var s2 = k2 ? 1 : -1;
+      var bx = cx + s2 * topX * 1.0;
+      var by = cy + topY * 0.94;
+      var ang = s2 * (0.45 + 0.45 * r3);
+      var fl2 = w * (0.10 + 0.08 * r1);
+      ctx.beginPath();
+      ctx.moveTo(bx, by);
+      ctx.lineTo(bx + Math.sin(ang) * fl2, by - Math.cos(ang) * fl2);
+      ctx.strokeStyle = pal.fuzz;
+      ctx.lineWidth = w * 0.045;
+      ctx.stroke();
+    }
+  }
+
+  /* ── 그리기 ── */
+  var drawTimer = 0;
+  function scheduleDraw() {
+    if (drawTimer) return;
+    drawTimer = requestAnimationFrame(function () { drawTimer = 0; draw(); });
+  }
+
+  function draw() {
+    var cw = canvas.width, ch = canvas.height;
+    if (!cw || !ch) return;
+    cctx.setTransform(1, 0, 0, 1, 0, 0);
+    cctx.clearRect(0, 0, cw, ch);
+    if (!state.text) return;
+
+    var f = FONTS[state.font];
+    var lay = layoutText(f);
+    paintMask(f, lay);
+    var grid = sampleGrid(lay, f);
+    if (!grid) return;
+
+    cctx.setTransform(cw / REF.w, 0, 0, ch / REF.h, 0, 0);
+
+    var key = state.color;
+    var pals = PALETTES[key];
+
+    for (var j = 0; j < grid.rows; j++) {
+      for (var i = 0; i < grid.cols; i++) {
+        if (!grid.active[j * grid.cols + i]) continue;
+        var gi = grid.i0 + i, gj = grid.j0 + j;
+        var x0 = gi * GW, y0 = gj * GH;
+        var sx = x0 + GW * 0.5, sy = y0 + GH * 0.5;
+        var sh = sampleShade(key, sx, sy);
+        var li = Math.round((sh - LVL_MIN) / (LVL_MAX - LVL_MIN) * (N_LEVELS - 1));
+        var r1 = hash2(gi, gj);
+        var r2 = hash2(gi + 101, gj + 57);
+        var r3 = hash2(gi + 311, gj + 173);
+        if (r3 < 0.16) li--;
+        else if (r3 > 0.86) li++;
+        li = Math.max(0, Math.min(N_LEVELS - 1, li));
+        drawStitch(cctx, x0, y0, pals[li], r1, r2, r3);
+      }
+    }
+  }
+
+  /* ── 화면 상태 반영 ── */
+  function applyImage() {
+    var c = COLORS[state.color];
+    if (img.getAttribute("src") !== c.img) img.setAttribute("src", c.img);
+    img.alt = c.alt;
+  }
+
+  function layoutStage() {
+    var sw = stage.clientWidth;
+    var sh = stage.clientHeight;
+    if (!sw || !sh) return;
+    var c = COLORS[state.color];
+    frameScale = Math.max(sw / REF.w, sh / REF.h);
+
+    var fw = REF.w * frameScale;
+    var fh = REF.h * frameScale;
+    frame.style.width = fw + "px";
+    frame.style.height = fh + "px";
+
+    var left = (sw - fw) / 2;
+    var top = sh / 2 - c.focus * fh;
+    top = Math.min(0, Math.max(sh - fh, top));
+    frame.style.transform = "translate(" + left + "px, " + top + "px)";
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    var cw = Math.max(1, Math.round(fw * dpr));
+    var ch = Math.max(1, Math.round(fh * dpr));
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+    }
+    scheduleDraw();
+  }
+
+  function render() {
+    var c = COLORS[state.color];
+    var f = FONTS[state.font];
+
+    colorBtns.forEach(function (b) {
+      b.setAttribute("aria-checked", b.dataset.color === state.color ? "true" : "false");
+    });
+    fontBtns.forEach(function (b) {
+      b.setAttribute("aria-checked", b.dataset.font === state.font ? "true" : "false");
+    });
+
+    colorHint.textContent = c.name;
+    fontHint.textContent = f.name;
+    hangtagColor.textContent = c.en;
+    if (orderSummary) orderSummary.textContent = orderLine();
+
+    var len = state.text.length;
+    var countText = len + " / 8";
+    counter.textContent = countText;
+    countHint.textContent = countText;
+    if (input.value !== state.text) input.value = state.text;
+
+    var specimenText = state.text || "Kim.d.y";
+    specimens.forEach(function (el) {
+      el.textContent = specimenText;
+      el.classList.toggle("is-empty", !state.text);
+    });
+
+    var rootStyle = document.documentElement.style;
+    rootStyle.setProperty("--preview-font", f.family);
+    rootStyle.setProperty("--preview-weight", String(f.weight));
+    rootStyle.setProperty("--preview-spacing", f.spacing);
+
+    applyImage();
+    scheduleDraw();
+  }
+
+  /* ── 주문 옵션 한 줄: 컬러 · 폰트 · 이니셜 (예: 멜란지 그레이 · Magneto · Kim.d.y) ── */
+  function orderLine() {
+    var text = (state.text && state.text.replace(/\s+/g, "")) ? state.text.replace(/^\s+|\s+$/g, "") : "이니셜 미입력";
+    return COLORS[state.color].name + " · " + FONTS[state.font].name + " · " + text;
+  }
+
+  /* ── 클립보드 복사: 최신 API 우선, 구형 인앱 브라우저(WebView)는 textarea + execCommand로 대체 ── */
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.setAttribute("aria-hidden", "true");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "-9999px";
+    ta.style.fontSize = "16px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    } catch (e) { ok = false; }
+    try { document.body.removeChild(ta); } catch (e2) {}
+    return !!ok;
+  }
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(text).then(
+          function () { done(true); },
+          function () { done(legacyCopy(text)); }
+        );
+        return;
+      } catch (e) {}
+    }
+    done(legacyCopy(text));
+  }
+
+  var toastTimer = 0;
+  function showToast(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove("is-visible");
+      toastTimer = 0;
+    }, 2800);
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var line = orderLine();
+      copyText(line, function (ok) {
+        if (ok) {
+          showToast("복사 완료! 스마트스토어 주문 시 참고해 주세요");
+          copyBtn.classList.add("is-copied");
+          setTimeout(function () { copyBtn.classList.remove("is-copied"); }, 1600);
+        } else {
+          showToast("복사가 어려워요. 위 ‘내 옵션’을 길게 눌러 복사해 주세요");
+        }
+      });
+    });
+  }
+
+  /* ── 동작 ── */
+  colorBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var col = btn.dataset.color;
+      if (!COLORS[col] || state.color === col) return;
+      state.color = col;
+      render();
+      layoutStage();
+    });
+  });
+
+  fontBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var ft = btn.dataset.font;
+      if (!FONTS[ft] || state.font === ft) return;
+      state.font = ft;
+      render();
+    });
+  });
+
+  presetBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.text = cleanText(btn.dataset.text);
+      saveSession(KEYS.text, state.text);
+      render();
+    });
+  });
+
+  input.addEventListener("input", function () {
+    var cleaned = cleanText(input.value);
+    if (input.value !== cleaned) {
+      var pos = input.selectionStart;
+      var removals = input.value.length - cleaned.length;
+      input.value = cleaned;
+      if (typeof pos === "number") {
+        var next = Math.max(0, Math.min(cleaned.length, pos - removals));
+        try { input.setSelectionRange(next, next); } catch (e) {}
+      }
+    }
+    state.text = cleaned;
+    saveSession(KEYS.text, state.text);
+    render();
+  });
+
+  /* 배경 이미지 3컬러 미리 불러 밝기 맵을 준비 */
+  for (var ck in COLORS) {
+    if (Object.prototype.hasOwnProperty.call(COLORS, ck)) ensureImage(ck);
+  }
+
+  /* 번들 폰트 5종을 미리 읽어 둔다 */
+  var fontLoadPromises = [];
+  if (document.fonts && document.fonts.load) {
+    for (var fk in FONTS) {
+      if (!Object.prototype.hasOwnProperty.call(FONTS, fk)) continue;
+      try {
+        fontLoadPromises.push(document.fonts.load(FONTS[fk].weight + " 120px " + FONTS[fk].family, "Kim.d.y"));
+      } catch (e) {}
+    }
+  }
+
+  /* 처음 그리기 */
+  render();
+  layoutStage();
+
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () { layoutStage(); }).observe(stage);
+  }
+  window.addEventListener("resize", layoutStage);
+  window.addEventListener("orientationchange", function () { setTimeout(layoutStage, 60); });
+
+  /* 폰트 5종과 document.fonts.ready가 모두 끝난 뒤 한 번 더 맞춰 그린다.
+     아주 오래된 WebView에서 준비가 끝나지 않아도 1.6초 뒤 한 번 더 맞춰 그린다. */
+  function settleFonts() {
+    render();
+    layoutStage();
+  }
+  if (window.Promise && document.fonts && document.fonts.ready) {
+    var fontReady = document.fonts.ready;
+    var allFonts = [fontReady].concat(fontLoadPromises);
+    Promise.all(allFonts.map(function (p) {
+      return Promise.resolve(p).then(function () {}, function () {});
+    })).then(settleFonts);
+    setTimeout(settleFonts, 1600);
+  } else {
+    settleFonts();
+  }
+  if (document.fonts && document.fonts.addEventListener) {
+    document.fonts.addEventListener("loadingdone", settleFonts);
+  }
+})();
+</script>
+</body>
+</html>
