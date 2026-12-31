@@ -2609,6 +2609,97 @@ body.has-dock .toast { bottom: calc(102px + env(safe-area-inset-bottom)); }
   }
 })();
 </script>
+<!-- 커스텀 이벤트 집계(GoatCounter) 3종 — ① 이니셜 직접 입력 ② 컬러·폰트 변경 ③ 주문하기 클릭.
+     개인정보 보호를 위해 입력한 이니셜 문자열은 절대 전송하지 않고, 이벤트가 일어난 횟수만 셉니다. -->
+<script>
+(function () {
+  var pending = [];
+  function gcCount(payload) {
+    var gc = window.goatcounter;
+    if (gc && typeof gc.count === "function") {
+      try { gc.count(payload); return true; } catch (e) {}
+    }
+    return false;
+  }
+  function track(path, title) {
+    var payload = { path: path, title: title, event: true };
+    if (!gcCount(payload)) pending.push(payload);
+  }
+  function flush() {
+    while (pending.length) {
+      if (!gcCount(pending[0])) return;
+      pending.shift();
+    }
+  }
+  /* count.js는 async로 늦게 내려올 수 있으므로, 그 전에 누른 이벤트는 잠시 모아 두었다가 로드되면 보냅니다 */
+  var gcScript = document.querySelector("script[data-goatcounter]");
+  if (gcScript) gcScript.addEventListener("load", flush);
+  window.addEventListener("load", flush);
+  var tries = 0;
+  var flushTimer = setInterval(function () {
+    flush();
+    if (++tries >= 40) clearInterval(flushTimer); /* 20초까지만 재시도 */
+  }, 500);
+
+  /* 방문(탭 세션)당 1회만 전송하도록 표시. sessionStorage가 막힌 환경은 메모리 플래그로 대체 */
+  var sent = {};
+  function firstTimeThisVisit(key) {
+    if (sent[key]) return false;
+    sent[key] = true;
+    try {
+      if (window.sessionStorage) {
+        if (sessionStorage.getItem(key) === "1") return false;
+        sessionStorage.setItem(key, "1");
+      }
+    } catch (e) {}
+    return true;
+  }
+
+  /* ① 이니셜 직접 입력 — 입력창에 글자가 들어간 순간 방문당 1회만. 입력값 자체는 보내지 않는다 */
+  var initialsInput = document.getElementById("initialsInput");
+  if (initialsInput) {
+    initialsInput.addEventListener("input", function () {
+      if (!initialsInput.value) return;
+      if (firstTimeThisVisit("stordy_gc_initial_typed")) track("initial-typed", "이니셜 직접 입력");
+    });
+  }
+
+  /* ② 컬러·폰트 변경 — 둘 중 하나를 처음 바꿨을 때 방문당 1회 */
+  var lastColor = null;
+  var lastFont = null;
+  var checkedColor = document.querySelector('[data-color][aria-checked="true"]');
+  var checkedFont = document.querySelector('[data-font][aria-checked="true"]');
+  if (checkedColor) lastColor = checkedColor.getAttribute("data-color");
+  if (checkedFont) lastFont = checkedFont.getAttribute("data-font");
+  function optionChanged() {
+    if (firstTimeThisVisit("stordy_gc_option_changed")) track("option-changed", "컬러·폰트 변경");
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-color]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var col = btn.getAttribute("data-color");
+      if (col === lastColor) return;
+      lastColor = col;
+      optionChanged();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-font]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var ft = btn.getAttribute("data-font");
+      if (ft === lastFont) return;
+      lastFont = ft;
+      optionChanged();
+    });
+  });
+
+  /* ③ 주문하기 버튼 클릭(아틀리에 버튼 + 화면 하단 떠 있는 주문 바) — 누르는 즉시 전송.
+     target="_blank"라 이 페이지는 닫히지 않고 남으므로 전송이 유실되지 않는다 */
+  Array.prototype.forEach.call(document.querySelectorAll("#orderCta, #dockOrderCta"), function (el) {
+    el.addEventListener("click", function () {
+      track("order-clicked", "주문하기 버튼 클릭");
+    });
+  });
+})();
+</script>
 <!-- 방문자 집계(GoatCounter) — 화면에는 아무것도 보이지 않는 백그라운드 통계 -->
 <script data-goatcounter="https://stordy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
