@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#1C1510">
 <meta name="color-scheme" content="light dark">
+<!-- 앱처럼 홈 화면에 설치(PWA) -->
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="STORDY">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <meta name="format-detection" content="telephone=no">
 <title>스톨디 · 내 이니셜 미리보기</title>
 <meta name="description" content="STORDY(스톨디) 가디건 소매에 새길 이니셜을 컬러와 폰트별로 바로 확인해 보세요. 마음에 드는 이니셜은 복사해서 스마트스토어 주문의 ‘이니셜 문구’ 칸에 그대로 붙여넣을 수 있어요.">
@@ -2702,5 +2709,13 @@ body.has-dock .toast { bottom: calc(102px + env(safe-area-inset-bottom)); }
 </script>
 <!-- 방문자 집계(GoatCounter) — 화면에는 아무것도 보이지 않는 백그라운드 통계 -->
 <script data-goatcounter="https://stordy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- 홈 화면 설치용 서비스 워커 (실패해도 페이지 동작과 무관) -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
